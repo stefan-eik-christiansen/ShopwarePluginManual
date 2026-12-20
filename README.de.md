@@ -4,7 +4,7 @@
 
 Erstelle die Anleitung einer Shopware-Erweiterung aus Markdown.
 Diese frühe Referenzimplementierung orientiert sich am [unabhängigen Entwurf 0.1.0](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/tree/v0.1.0).
-Sie enthält bisher den Build. Eine Seite in der Administration ist noch nicht enthalten.
+Das Beispiel enthält einen Build und ein Modul zum Einbetten in eine bestehende Erweiterung. Es ist kein eigenständig installierbares Plugin.
 
 ## Voraussetzungen
 
@@ -36,6 +36,30 @@ Für die Tests mit den unveränderten Beispielen kopierst du zusätzlich `tests/
 Unterstützt werden eine Markdown-Datei je Sprache und externe HTTPS-Links.
 HTML erscheint als Text. Kapitel, eigene Fallback-Listen, interne Links und Bilder folgen später.
 Ein erfolgreicher Build belegt keine Konformität.
+
+## Administration in Shopware 6.6
+
+Das Beispiel in `src/Resources/app/administration/src/main.js` lädt das Modul
+`sec-pluginmanual`. Sein Namenspräfix `sec.plugin` ergibt die Routen
+`sec.plugin.index` und `sec.plugin.manual`. Die Beispielseite ist nach der
+Integration unter `#/sec/pluginmanual/index` erreichbar. Der Button öffnet
+die Anleitung in einem neuen Tab. Der vorherige Tab behält die Eingaben.
+
+Für den Test in einer Erweiterung ohne eigenes Admin-Modul kopierst du zusätzlich
+den Inhalt von `src/Resources/app/administration/src/` in das entsprechende
+Verzeichnis. Führe zuerst den Manual-Build und danach den Administration-Build
+der Shopware-Installation aus.
+
+Bei einem bestehenden Modul übernimmst du nur `plugin-manual/` und ergänzt deine
+Modulregistrierung wie im Beispiel `sec-pluginmanual/index.js`. Behalte den
+vorhandenen Modulnamen und das bisherige Routenpräfix. Übernimm Button, ACL-Prüfung
+und Methode in die vorhandene Seite. Passe den Snippet-Schlüssel und
+`administration.route` im Manifest an. Setze bei Bedarf `privilege` auf das
+vorhandene Leserecht und `parentRoute` auf eine dafür zugängliche Ansicht.
+Das Beispiel verwendet kein zusätzliches Recht. Inhalte sind als statische
+Dateien öffentlich und dürfen keine vertraulichen Daten enthalten.
+
+Aktuell verwendet die Seite die exakte Sprache der Administration oder die Standardsprache.
 
 ## Lizenz
 

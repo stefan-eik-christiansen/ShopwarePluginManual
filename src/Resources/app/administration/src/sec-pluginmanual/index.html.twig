@@ -1,0 +1,17 @@
+<sw-page>
+    <template #smart-bar-header>
+        <h2>SecPluginManual</h2>
+    </template>
+    <template #smart-bar-actions>
+        <sw-button
+            v-if="canReadManual"
+            :title="$tc('sec-pluginmanual-manual.newTab')"
+            @click="openManual"
+        >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/>
+            </svg>
+            {{ $tc('sec-pluginmanual-manual.action') }}
+        </sw-button>
+    </template>
+</sw-page>

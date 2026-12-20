@@ -1,0 +1,15 @@
+.spm-page .spm-content {
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 76ch;
+    overflow-wrap: anywhere;
+    padding: 24px;
+}
+
+.spm-page .spm-content article > * + * {
+    margin-top: 1em;
+}
+
+.spm-page .spm-content article :is(ul, ol) {
+    padding-inline-start: 1.5em;
+}

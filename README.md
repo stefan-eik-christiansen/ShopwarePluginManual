@@ -4,7 +4,7 @@
 
 Build a manual from Markdown as part of an existing Shopware extension.
 This early reference implementation targets the [independent specification draft 0.1.0](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/tree/v0.1.0).
-It currently provides the build step only. There is no standalone plugin or Administration page.
+This example includes a build and an Administration module for an existing extension. It is not a standalone plugin.
 
 ## Installation and build
 
@@ -32,6 +32,27 @@ Copy `tests/manual.test.mjs` to run the example tests with the original fixture.
 This build supports one Markdown file per language and external HTTPS links.
 Raw HTML is escaped. Chapters, custom fallback lists, internal links and images are not supported yet.
 A successful build does not establish conformance.
+
+## Shopware 6.6 Administration
+
+The sample entry point in `src/Resources/app/administration/src/main.js` loads
+`sec-pluginmanual`. Its route prefix `sec.plugin` produces `sec.plugin.index`
+and `sec.plugin.manual`. After integration, visit `#/sec/pluginmanual/index`.
+The manual button opens a new tab, leaving the editor in its original tab.
+
+To test in an extension without an Administration module, also copy the contents of
+`src/Resources/app/administration/src/` to the corresponding directory.
+Run the manual build before the Shopware Administration build.
+
+For an existing module, copy only `plugin-manual/` from that directory and adapt
+your registration as shown in `sec-pluginmanual/index.js`. Keep your existing module
+name and route prefix. Add the button, permission check and method to your existing
+page. Adjust the snippet key and `administration.route` in the manifest.
+Set `privilege` to an existing read permission if needed and `parentRoute` to
+a view accessible with that permission. The example requires no additional privilege.
+Static content is public and must never contain confidential information.
+
+The page currently selects an exact Administration locale match or the default language.
 
 ## License
 

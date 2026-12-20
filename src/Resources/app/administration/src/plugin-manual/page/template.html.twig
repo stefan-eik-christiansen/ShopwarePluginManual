@@ -1,0 +1,19 @@
+<sw-page class="spm-page">
+    <template #smart-bar-header>
+        <h2>{{ title }} · {{ $tc(labels + '.action') }}</h2>
+    </template>
+    <template #smart-bar-actions>
+        <sw-button @click="$router.push({ name: parentPath })">
+            {{ $tc(labels + '.back') }}
+        </sw-button>
+    </template>
+    <template #content>
+        <sw-card-view>
+            <div class="spm-content">
+                <p v-if="failed" role="alert">{{ $tc(labels + '.error') }}</p>
+                <p v-else-if="!html" role="status">{{ $tc(labels + '.loading') }}</p>
+                <article v-else :lang="language" v-html="html"></article>
+            </div>
+        </sw-card-view>
+    </template>
+</sw-page>
