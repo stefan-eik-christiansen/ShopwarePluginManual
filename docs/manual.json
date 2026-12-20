@@ -7,10 +7,64 @@
     },
     "manuals": {
         "de-DE": {
-            "entry": "de-DE/manual.md"
+            "entry": "de-DE/manual.md",
+            "chapters": [
+                {
+                    "id": "start",
+                    "title": "Einrichtung",
+                    "entry": "de-DE/manual.md",
+                    "anchor": "hinweis-einrichten"
+                },
+                {
+                    "id": "settings",
+                    "title": "Einstellungen",
+                    "entry": "de-DE/chapters/settings.md",
+                    "children": [
+                        {
+                            "id": "hide",
+                            "title": "Hinweis ausblenden",
+                            "entry": "de-DE/chapters/settings.md",
+                            "anchor": "hinweis-ausblenden"
+                        },
+                        {
+                            "id": "help",
+                            "title": "Fehlerbehebung",
+                            "entry": "de-DE/chapters/settings.md",
+                            "anchor": "fehlerbehebung"
+                        }
+                    ]
+                }
+            ]
         },
         "en-GB": {
-            "entry": "en-GB/manual.md"
+            "entry": "en-GB/manual.md",
+            "chapters": [
+                {
+                    "id": "start",
+                    "title": "Setup",
+                    "entry": "en-GB/manual.md",
+                    "anchor": "set-up-the-notice"
+                },
+                {
+                    "id": "settings",
+                    "title": "Settings",
+                    "entry": "en-GB/chapters/settings.md",
+                    "children": [
+                        {
+                            "id": "hide",
+                            "title": "Hide the notice",
+                            "entry": "en-GB/chapters/settings.md",
+                            "anchor": "hide-the-notice"
+                        },
+                        {
+                            "id": "help",
+                            "title": "Troubleshooting",
+                            "entry": "en-GB/chapters/settings.md",
+                            "anchor": "troubleshooting"
+                        }
+                    ]
+                }
+            ]
         }
     }
 }

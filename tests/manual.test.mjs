@@ -51,7 +51,7 @@ test('reject symlink outside docs', t => {
 
 test('escape raw HTML and protect external links', async t => {
     const { dir, run, output } = fixture(t);
-    writeFileSync(join(dir, 'docs/en-GB/manual.md'), '<script>alert(1)</script>\n\n[Help](https://example.org)');
+    writeFileSync(join(dir, 'docs/en-GB/manual.md'), '## Set up the notice\n\n<script>alert(1)</script>\n\n[Help](https://example.org)');
     assert.equal(run().status, 0);
     const { default: html } = await import(pathToFileURL(join(output, 'en-GB.generated.js')));
     assert.match(html, /&lt;script&gt;/);
@@ -80,4 +80,16 @@ test('validate and export fallback order', async t => {
     assert.equal(run().status, 0);
     const result = await import(pathToFileURL(join(output, 'index.generated.js')));
     assert.deepEqual(result.fallbackLocales, manifest.fallbackLocales);
+});
+
+test('reject duplicate chapter IDs and missing anchors', t => {
+    const { manifest, save, run } = fixture(t);
+    const chapters = manifest.manuals['en-GB'].chapters;
+    chapters[1].children[0].id = chapters[0].id;
+    save();
+    assert.match(run().stderr, /Duplicate chapter ID/);
+    chapters[1].children[0].id = 'hide';
+    chapters[0].anchor = 'not-found';
+    save();
+    assert.match(run().stderr, /Missing anchor/);
 });

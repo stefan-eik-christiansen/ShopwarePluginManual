@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.3] - 2026-12-20
+
+- Added a collapsible right-hand outline with nested chapters and automatic heading navigation.
+- Added local Markdown link and anchor checks and route-based chapter navigation.
+
 ## [0.1.2] - 2026-12-20
 
 - Added manual language selection, regional and script matching and configurable fallback order.

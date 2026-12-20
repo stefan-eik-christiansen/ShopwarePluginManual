@@ -9,3 +9,5 @@ Zeige deinen Kunden im Warenkorb, wo sie ihre Bestellung abholen können.
 3. Aktiviere **Hinweis anzeigen** und speichere die Einstellungen.
 
 Lege im gewählten Verkaufskanal ein Produkt in den Warenkorb. Der Abholort erscheint unter den Warenkorbpositionen.
+
+[Zur Fehlerbehebung](chapters/settings.md#fehlerbehebung)

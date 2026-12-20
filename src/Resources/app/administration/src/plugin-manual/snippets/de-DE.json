@@ -6,5 +6,8 @@
     "error": "Die Anleitung konnte nicht geladen werden.",
     "language": "Sprache",
     "automatic": "Automatisch",
-    "current": "Anleitung auf"
+    "current": "Anleitung auf",
+    "contents": "Inhaltsverzeichnis",
+    "extra": "Ergänzungen",
+    "missing": "Ziel nicht gefunden. Die Anleitung beginnt am Dokumentanfang."
 }

@@ -9,3 +9,5 @@ Show customers where to collect their order in the cart.
 3. Enable **Show notice** and save.
 
 Add a product to the cart in that sales channel. The pickup location appears below the cart items.
+
+[Troubleshooting](chapters/settings.md#troubleshooting)

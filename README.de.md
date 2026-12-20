@@ -29,12 +29,12 @@ Der Build prüft das Manifest anhand des mitgelieferten JSON-Schemas und erzeugt
 Das Modul exportiert `defaultLocale` und unter `manuals` eine asynchrone Ladefunktion je Sprache.
 Führe den Build vor der Kompilierung der Administration aus. Git ignoriert die generierten Dateien.
 
-Für die Übernahme in eine Erweiterung kopierst du `docs/` sowie das Build-Skript und das Schema aus `scripts/`.
+Für die Übernahme in eine Erweiterung kopierst du `docs/` sowie das Verzeichnis `scripts/`.
 Ergänze die npm-Skripte und Entwicklungsabhängigkeiten in deiner vorhandenen package.json und aktualisiere die Lockdatei.
 Für die Tests mit den unveränderten Beispielen kopierst du zusätzlich `tests/manual.test.mjs`.
 
-Unterstützt werden eine Markdown-Datei je Sprache und externe HTTPS-Links.
-HTML erscheint als Text. Kapitel, interne Links und Bilder folgen später.
+Unterstützt werden Markdown-Dateien, interne Dokumentlinks und externe HTTPS-Links.
+HTML erscheint als Text. Bilder folgen später.
 Ein erfolgreicher Build belegt keine Konformität.
 
 ## Administration in Shopware 6.6
@@ -72,7 +72,21 @@ Optional kannst du im Beispielmanifest mit englischer Standardsprache auf
 oberster Ebene `"fallbackLocales": ["de-DE", "en-GB"]` ergänzen.
 Bei `nl-NL` erscheint dann Deutsch, bei `en-US` Englisch.
 Jede Alternative muss in `manuals` vorhanden sein. Die Standardsprache
-darf nur am Ende stehen oder entfallen. Die Kapitelansicht folgt separat.
+darf nur am Ende stehen oder entfallen.
+
+## Kapitel und Sprungmarken
+
+Unter `manuals.<locale>.chapters` definieren `id`, `title`, `entry`, optional
+`anchor` und `children` das Verzeichnis. Verwende dieselbe ID in allen Sprachen.
+Das Beispiel öffnet die Fehlerbehebung über
+`#/sec/pluginmanual/manual?chapter=help`. Der Sprachwechsel behält die Kapitel-ID.
+Fehlende Übersetzungen folgen der Sprachreihenfolge. Zusätzliche Kapitel der
+gewählten Sprache stehen in einer eigenen Gruppe.
+
+Ohne Kapitel erzeugen mindestens zwei H2/H3-Überschriften ein Verzeichnis.
+Die Sprungmarke von „Größe & Maße“ lautet `größe--maße`, beim zweiten Auftreten
+`größe--maße-1`. Lokale Links wie `[Hilfe](chapters/settings.md#fehlerbehebung)`
+sind relativ zur aktuellen Datei. Der Build prüft Ziele und Sprungmarken.
 
 ## Lizenz
 

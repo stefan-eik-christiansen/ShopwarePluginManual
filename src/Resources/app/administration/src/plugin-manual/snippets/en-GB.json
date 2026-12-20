@@ -6,5 +6,8 @@
     "error": "The manual could not be loaded.",
     "language": "Language",
     "automatic": "Automatic",
-    "current": "Manual in"
+    "current": "Manual in",
+    "contents": "Contents",
+    "extra": "Additional chapters",
+    "missing": "Target not found. Showing the start of the document."
 }

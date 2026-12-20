@@ -25,12 +25,12 @@ The build validates the manifest against the bundled JSON Schema and generates
 It exports `defaultLocale` and a map of asynchronous loaders named `manuals`.
 Run the build before compiling Administration assets. Generated files are ignored by Git.
 
-To reuse the build, copy `docs/` and the build script and schema from `scripts/`.
+To reuse the build, copy `docs/` and the entire `scripts/` directory.
 Merge the npm scripts and development dependencies into your own package and update your lockfile.
 Copy `tests/manual.test.mjs` to run the example tests with the original fixture.
 
-This build supports one Markdown file per language and external HTTPS links.
-Raw HTML is escaped. Chapters, internal links and images are not supported yet.
+This build supports Markdown documents, internal document links and external HTTPS links.
+Raw HTML is escaped. Images are not supported yet.
 A successful build does not establish conformance.
 
 ## Shopware 6.6 Administration
@@ -64,7 +64,21 @@ With the example's English default, you can optionally add
 `"fallbackLocales": ["de-DE", "en-GB"]` at the manifest root.
 This selects German for `nl-NL` and English for `en-US`.
 Each alternative must exist in `manuals`. The default locale may appear
-last or be omitted. Chapter navigation will follow separately.
+last or be omitted.
+
+## Chapters and anchors
+
+In `manuals.<locale>.chapters`, use `id`, `title`, `entry` and optional
+`anchor` and `children` to define the outline. Keep IDs identical across languages.
+The example opens troubleshooting at `#/sec/pluginmanual/manual?chapter=help`.
+Changing languages keeps the chapter ID. Missing translations follow the locale
+order. Additional chapters in the selected language appear in a separate group.
+
+Without chapters, two or more H2/H3 headings generate an outline.
+The anchor for “Size & dimensions” is `size--dimensions`, followed by
+`size--dimensions-1` for the second occurrence. Local links such as
+`[Help](chapters/settings.md#troubleshooting)` are relative to the current file.
+The build checks documents and anchors.
 
 ## License
 
