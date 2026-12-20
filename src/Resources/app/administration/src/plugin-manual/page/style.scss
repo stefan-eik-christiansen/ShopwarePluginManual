@@ -13,3 +13,23 @@
 .spm-page .spm-content article :is(ul, ol) {
     padding-inline-start: 1.5em;
 }
+
+.spm-page .spm-language {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.spm-page .spm-language select {
+    color: inherit;
+    font: inherit;
+    max-width: 100%;
+    padding: 6px;
+}
+
+.spm-page .spm-content :is(code, pre) {
+    direction: ltr;
+    unicode-bidi: isolate;
+}

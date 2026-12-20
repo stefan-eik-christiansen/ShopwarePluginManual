@@ -67,3 +67,17 @@ test('detect and remove obsolete translations', t => {
     assert.equal(run().status, 0);
     assert.equal(run('--check').status, 0);
 });
+
+test('validate and export fallback order', async t => {
+    const { manifest, save, run, output } = fixture(t);
+    for (const invalid of [[], ['fr'], ['de-DE', 'de-DE'], ['en-GB', 'de-DE']]) {
+        manifest.fallbackLocales = invalid;
+        save();
+        assert.equal(run().status, 1);
+    }
+    manifest.fallbackLocales = ['de-DE', 'en-GB'];
+    save();
+    assert.equal(run().status, 0);
+    const result = await import(pathToFileURL(join(output, 'index.generated.js')));
+    assert.deepEqual(result.fallbackLocales, manifest.fallbackLocales);
+});

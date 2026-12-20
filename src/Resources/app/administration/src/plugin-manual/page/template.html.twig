@@ -10,9 +10,25 @@
     <template #content>
         <sw-card-view>
             <div class="spm-content">
+                <div class="spm-language">
+                    <label v-if="languages.length > 1">
+                        {{ $tc(labels + '.language') }}
+                        <select v-model="selection">
+                            <option value="">{{ $tc(labels + '.automatic') }}</option>
+                            <option v-for="item in languages" :key="item.code" :value="item.code" :lang="item.code" :dir="direction(item.code)">
+                                {{ item.name }}
+                            </option>
+                        </select>
+                    </label>
+                    <span role="status">
+                        {{ $tc(labels + '.current') }}
+                        <bdi :lang="language">{{ nativeName(language) }}</bdi>
+                        (<bdi dir="ltr">{{ language }}</bdi>)
+                    </span>
+                </div>
                 <p v-if="failed" role="alert">{{ $tc(labels + '.error') }}</p>
                 <p v-else-if="!html" role="status">{{ $tc(labels + '.loading') }}</p>
-                <article v-else :lang="language" v-html="html"></article>
+                <article v-else :lang="language" :dir="direction(language)" v-html="html"></article>
             </div>
         </sw-card-view>
     </template>

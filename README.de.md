@@ -34,7 +34,7 @@ Ergänze die npm-Skripte und Entwicklungsabhängigkeiten in deiner vorhandenen p
 Für die Tests mit den unveränderten Beispielen kopierst du zusätzlich `tests/manual.test.mjs`.
 
 Unterstützt werden eine Markdown-Datei je Sprache und externe HTTPS-Links.
-HTML erscheint als Text. Kapitel, eigene Fallback-Listen, interne Links und Bilder folgen später.
+HTML erscheint als Text. Kapitel, interne Links und Bilder folgen später.
 Ein erfolgreicher Build belegt keine Konformität.
 
 ## Administration in Shopware 6.6
@@ -59,7 +59,20 @@ vorhandene Leserecht und `parentRoute` auf eine dafür zugängliche Ansicht.
 Das Beispiel verwendet kein zusätzliches Recht. Inhalte sind als statische
 Dateien öffentlich und dürfen keine vertraulichen Daten enthalten.
 
-Aktuell verwendet die Seite die exakte Sprache der Administration oder die Standardsprache.
+## Sprachwahl
+
+Die automatische Auswahl folgt der Sprache der Administration. Die Anleitung
+bevorzugt eine exakte Übereinstimmung, dann Schriftvariante und Basissprache,
+danach passende regionale Varianten. Erst dann folgen die Herstellerpräferenzen
+und die Standardsprache. Die manuelle Auswahl gilt nur in der geöffneten
+Anleitung. Mit **Automatisch** wechselst du zurück. Die angezeigte Sprache
+und ihr Sprachcode bleiben sichtbar.
+
+Optional kannst du im Beispielmanifest mit englischer Standardsprache auf
+oberster Ebene `"fallbackLocales": ["de-DE", "en-GB"]` ergänzen.
+Bei `nl-NL` erscheint dann Deutsch, bei `en-US` Englisch.
+Jede Alternative muss in `manuals` vorhanden sein. Die Standardsprache
+darf nur am Ende stehen oder entfallen. Die Kapitelansicht folgt separat.
 
 ## Lizenz
 

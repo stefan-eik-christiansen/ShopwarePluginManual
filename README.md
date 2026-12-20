@@ -30,7 +30,7 @@ Merge the npm scripts and development dependencies into your own package and upd
 Copy `tests/manual.test.mjs` to run the example tests with the original fixture.
 
 This build supports one Markdown file per language and external HTTPS links.
-Raw HTML is escaped. Chapters, custom fallback lists, internal links and images are not supported yet.
+Raw HTML is escaped. Chapters, internal links and images are not supported yet.
 A successful build does not establish conformance.
 
 ## Shopware 6.6 Administration
@@ -52,7 +52,19 @@ Set `privilege` to an existing read permission if needed and `parentRoute` to
 a view accessible with that permission. The example requires no additional privilege.
 Static content is public and must never contain confidential information.
 
-The page currently selects an exact Administration locale match or the default language.
+## Language selection
+
+Automatic selection follows the Administration language. The manual tries
+an exact match, then the script and base language, then compatible regional
+variants. Manufacturer preferences and the default language follow.
+A manual selection lasts only while the manual is open. Select **Automatic**
+to reset it. The active language and locale code remain visible.
+
+With the example's English default, you can optionally add
+`"fallbackLocales": ["de-DE", "en-GB"]` at the manifest root.
+This selects German for `nl-NL` and English for `en-US`.
+Each alternative must exist in `manuals`. The default locale may appear
+last or be omitted. Chapter navigation will follow separately.
 
 ## License
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.2] - 2026-12-20
+
+- Sprachwahl mit regionalen Varianten, Schriftvarianten und konfigurierbaren Fallbacks ergänzt.
+- Aktive Sprache und Leserichtung am Inhalt ausgewiesen.
+
 ## [0.1.1] - 2026-12-20
 
 - Admin-Beispiel für SecPluginManual mit eigener Route, neuem Tab und optionalem Leserecht hinzugefügt.

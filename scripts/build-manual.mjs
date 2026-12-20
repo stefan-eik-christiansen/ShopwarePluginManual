@@ -15,7 +15,13 @@ const validate = ajv.compile(JSON.parse(await read(new URL('./manual.schema.json
 const manifest = JSON.parse(await read(join(docs, 'manual.json')));
 if (!validate(manifest)) throw Error(ajv.errorsText(validate.errors));
 if (!Object.hasOwn(manifest.manuals, manifest.defaultLocale)) throw Error('Missing default locale');
-if (manifest.fallbackLocales) throw Error('Custom fallback locales are not supported yet');
+const fallbackLocales = manifest.fallbackLocales ?? [];
+if (fallbackLocales.some(locale => !Object.hasOwn(manifest.manuals, locale))) {
+    throw Error('Unknown fallback locale');
+}
+if (fallbackLocales.includes(manifest.defaultLocale) && fallbackLocales.at(-1) !== manifest.defaultLocale) {
+    throw Error('Default locale must be last in fallbackLocales');
+}
 
 const renderer = new MarkdownIt({ html: false, linkify: false, typographer: false });
 renderer.renderer.rules.link_open = (tokens, index, options, env, self) => {
@@ -44,6 +50,7 @@ for (const locale of Object.keys(manifest.manuals).sort()) {
 }
 files.set('index.generated.js', [
     'export const defaultLocale = ' + JSON.stringify(manifest.defaultLocale) + ';',
+    'export const fallbackLocales = ' + JSON.stringify(fallbackLocales) + ';',
     'export const manuals = {',
     ...loaders,
     '};',

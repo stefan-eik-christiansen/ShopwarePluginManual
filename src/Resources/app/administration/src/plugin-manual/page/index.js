@@ -1,6 +1,7 @@
 import template from './template.html.twig';
 import './style.scss';
-import { defaultLocale, manuals } from '../generated/index.generated.js';
+import { defaultLocale, fallbackLocales, manuals } from '../generated/index.generated.js';
+import { direction, localeOrder, nativeName } from '../locale.mjs';
 
 export default function createPage({ key, title, parentPath }) {
     return {
@@ -13,17 +14,32 @@ export default function createPage({ key, title, parentPath }) {
                 parentPath,
                 failed: false,
                 html: '',
-                language: '',
+                selection: '',
+                requestId: 0,
+                languages: Object.keys(manuals).sort().map(code => ({ code, name: nativeName(code) })),
             };
         },
-        async created() {
-            const locale = this.$i18n.locale;
-            this.language = Object.hasOwn(manuals, locale) ? locale : defaultLocale;
-            try {
-                this.html = await manuals[this.language]();
-            } catch {
-                this.failed = true;
-            }
+        computed: {
+            language() {
+                return localeOrder({ manuals, defaultLocale, fallbackLocales }, this.$i18n.locale, this.selection)[0];
+            },
         },
+        watch: {
+            language: {
+                immediate: true,
+                async handler(locale) {
+                    const request = ++this.requestId;
+                    this.failed = false;
+                    this.html = '';
+                    try {
+                        const html = await manuals[locale]();
+                        if (request === this.requestId) this.html = html;
+                    } catch {
+                        if (request === this.requestId) this.failed = true;
+                    }
+                },
+            },
+        },
+        methods: { direction, nativeName },
     };
 }

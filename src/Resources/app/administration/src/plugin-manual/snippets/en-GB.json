@@ -3,5 +3,8 @@
     "newTab": "Opens in a new tab",
     "back": "Back to extension",
     "loading": "Loading manual…",
-    "error": "The manual could not be loaded."
+    "error": "The manual could not be loaded.",
+    "language": "Language",
+    "automatic": "Automatic",
+    "current": "Manual in"
 }
