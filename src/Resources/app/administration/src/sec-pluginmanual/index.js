@@ -35,6 +35,21 @@ Shopware.Component.register('sec-pluginmanual-index', {
     created() {
         this.selectTab(manual.initialTab(this.$route, this.acl));
     },
+    mounted() {
+        const { title, workspace } = this.$refs;
+        const align = () => {
+            const offset = title.getBoundingClientRect().left - workspace.getBoundingClientRect().left;
+            workspace.style.setProperty('--spm-start', Math.max(0, offset) + 'px');
+        };
+        align();
+        this.spmObserver = new ResizeObserver(align);
+        this.spmObserver.observe(workspace);
+        this.spmObserver.observe(title);
+        this.spmObserver.observe(title.parentElement.parentElement);
+    },
+    beforeUnmount() {
+        this.spmObserver?.disconnect();
+    },
     methods: {
         selectTab(name) {
             if (name === 'manual' && this.canReadManual) {

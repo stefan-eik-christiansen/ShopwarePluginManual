@@ -53,7 +53,7 @@ Automatic selection follows the Administration language. The manual tries
 an exact match, then the script and base language, then compatible regional
 variants. Manufacturer preferences and the default language follow.
 A manual selection lasts only while the manual is open. Select **Automatic**
-to reset it. The active language and locale code remain visible.
+to reset it.
 
 With the example's English default, you can optionally add
 `"fallbackLocales": ["de-DE", "en-GB"]` at the manifest root.

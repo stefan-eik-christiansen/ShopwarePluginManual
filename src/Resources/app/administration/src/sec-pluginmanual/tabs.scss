@@ -10,3 +10,14 @@
     min-height: 0;
     overflow: auto;
 }
+
+.spm-page .spm-workspace > .mt-tabs {
+    margin-left: min(0px, calc(var(--spm-start, 16px) - 16px));
+    padding-left: max(0px, calc(var(--spm-start, 16px) - 16px));
+}
+
+@media (max-width: 500px) {
+    .sw-page.spm-page .smart-bar__content {
+        grid-column: head-start / smart-bar-end;
+    }
+}

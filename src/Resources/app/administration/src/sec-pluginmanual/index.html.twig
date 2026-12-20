@@ -1,9 +1,9 @@
 <sw-page class="spm-page">
     <template #smart-bar-header>
-        <h2>SecPluginManual</h2>
+        <h2 ref="title">SecPluginManual</h2>
     </template>
     <template #content>
-        <div class="spm-workspace">
+        <div ref="workspace" class="spm-workspace">
             <mt-tabs
                 position-identifier="sec-pluginmanual-tabs"
                 :items="tabs"

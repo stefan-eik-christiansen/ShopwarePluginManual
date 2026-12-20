@@ -60,8 +60,7 @@ Die automatische Auswahl folgt der Sprache der Administration. Die Anleitung
 bevorzugt eine exakte Übereinstimmung, dann Schriftvariante und Basissprache,
 danach passende regionale Varianten. Erst dann folgen die Herstellerpräferenzen
 und die Standardsprache. Die manuelle Auswahl gilt nur in der geöffneten
-Anleitung. Mit **Automatisch** wechselst du zurück. Die angezeigte Sprache
-und ihr Sprachcode bleiben sichtbar.
+Anleitung. Mit **Automatisch** wechselst du zurück.
 
 Optional kannst du im Beispielmanifest mit englischer Standardsprache auf
 oberster Ebene `"fallbackLocales": ["de-DE", "en-GB"]` ergänzen.

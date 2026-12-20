@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.5] - 2026-12-20
+
+- Aligned tabs and language selection with the header and removed the language summary.
+- Moved the show and hide control into the contents heading.
+- Kept the left text edge fixed when hiding the outline.
+
 ## [0.1.4] - 2026-12-20
 
 - Integrated Settings and Manual as native Shopware tabs.

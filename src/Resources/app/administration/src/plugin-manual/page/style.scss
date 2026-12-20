@@ -1,4 +1,5 @@
 .spm-page .spm-content {
+    --spm-toc-width: clamp(280px, 30%, 340px);
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -7,13 +8,43 @@
     overflow-wrap: anywhere;
 }
 
-.spm-page .spm-language,
-.spm-page .spm-sequence {
+.spm-page .spm-toolbar {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.spm-page .spm-language {
     align-items: center;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    padding: 12px;
+    gap: 8px;
+    margin-right: auto;
+    max-width: 100%;
+    padding: 12px 0 12px var(--spm-start, 16px);
+}
+
+.spm-page .spm-toc-header {
+    align-items: center;
+    display: flex;
+    flex: 0 0 var(--spm-toc-width);
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    justify-content: space-between;
+    max-width: 100%;
+    padding: 12px 16px 12px 25px;
+}
+
+.spm-page .spm-toc-header.spm-expanded {
+    background: #fff;
+    box-shadow: inset 1px 0 #d1d9e0;
+}
+
+.spm-page .spm-toc-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
 }
 
 .spm-page .spm-language select,
@@ -28,8 +59,14 @@
     padding: 6px 12px;
 }
 
-.spm-page .spm-toggle {
-    margin-left: auto;
+.spm-page .spm-content .spm-toggle {
+    border: 0;
+    color: #005b99;
+    padding: 6px 0;
+}
+
+.spm-page .spm-toggle:hover {
+    text-decoration: underline;
 }
 
 .spm-page .spm-layout {
@@ -53,6 +90,17 @@
     max-width: 76ch;
 }
 
+.spm-page .spm-has-toc .spm-pane {
+    --spm-inset: max(20px, calc((100% - var(--spm-toc-width) - 76ch) / 2));
+    padding-inline: var(--spm-inset);
+}
+
+.spm-page .spm-has-toc .spm-pane article,
+.spm-page .spm-has-toc .spm-sequence {
+    margin: 0;
+    max-width: none;
+}
+
 .spm-page .spm-pane article > * + * {
     margin-top: 1em;
 }
@@ -69,9 +117,9 @@
 .spm-page .spm-toc {
     background: #fff;
     border-left: 1px solid #d1d9e0;
-    flex: 0 0 min(30%, 340px);
+    flex: 0 0 var(--spm-toc-width);
     overflow: auto;
-    padding: 12px;
+    padding: 0 12px 12px;
 }
 
 .spm-page .spm-toc button {
@@ -92,10 +140,23 @@
 }
 
 .spm-page .spm-sequence {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     justify-content: space-between;
+    padding: 12px 0;
 }
 
 @media (max-width: 760px) {
+    .spm-page .spm-has-toc .spm-pane {
+        padding-inline: 20px;
+    }
+
+    .spm-page .spm-toc-header {
+        flex-basis: min(90%, 320px);
+    }
+
     .spm-page .spm-toc {
         bottom: 0;
         position: absolute;

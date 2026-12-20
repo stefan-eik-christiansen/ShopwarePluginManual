@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.5] - 2026-12-20
+
+- Reiter und Sprachauswahl an der Kopfzeile ausgerichtet und zusätzliche Sprachdetails entfernt.
+- Schalter zum Ein- und Ausblenden in den Verzeichniskopf integriert.
+- Linke Textkante beim Ausblenden des Inhaltsverzeichnisses beibehalten.
+
 ## [0.1.4] - 2026-12-20
 
 - Einstellungen und Anleitung als native Shopware-Reiter integriert.
