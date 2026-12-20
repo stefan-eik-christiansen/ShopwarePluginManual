@@ -1,7 +1,5 @@
 {
     "action": "Manual",
-    "newTab": "Opens in a new tab",
-    "back": "Back to extension",
     "loading": "Loading manual…",
     "error": "The manual could not be loaded.",
     "language": "Language",
@@ -9,5 +7,6 @@
     "current": "Manual in",
     "contents": "Contents",
     "extra": "Additional chapters",
-    "missing": "Target not found. Showing the start of the document."
+    "missing": "Target not found. Showing the start of the document.",
+    "settings": "Settings"
 }

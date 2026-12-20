@@ -1,63 +1,51 @@
-<sw-page class="spm-page">
-    <template #smart-bar-header>
-        <h2>{{ title }} · {{ $tc(labels + '.action') }}</h2>
-    </template>
-    <template #smart-bar-actions>
-        <sw-button @click="$router.push({ name: parentPath })">
-            {{ $tc(labels + '.back') }}
-        </sw-button>
-    </template>
-    <template #content>
-        <div class="spm-content">
-            <div class="spm-language">
-                <label v-if="languages.length > 1">
-                    {{ $tc(labels + '.language') }}
-                    <select v-model="selection">
-                        <option value="">{{ $tc(labels + '.automatic') }}</option>
-                        <option v-for="item in languages" :key="item.code" :value="item.code" :lang="item.code" :dir="direction(item.code)">
-                            {{ item.name }}
-                        </option>
-                    </select>
-                </label>
-                <span role="status">
-                    {{ $tc(labels + '.current') }}
-                    <bdi :lang="actual">{{ nativeName(actual) }}</bdi>
-                    (<bdi dir="ltr">{{ actual }}</bdi>)
-                </span>
-                <button v-if="items.length" type="button" class="spm-toggle"
-                        :aria-expanded="expanded ? 'true' : 'false'" aria-controls="spm-toc"
-                        @click="toggleContents">
-                    {{ $tc(labels + '.contents') }} {{ expanded ? '−' : '+' }}
+<div class="spm-content">
+    <div class="spm-language">
+        <label v-if="languages.length > 1">
+            {{ $tc(labels + '.language') }}
+            <select v-model="selection">
+                <option value="">{{ $tc(labels + '.automatic') }}</option>
+                <option v-for="item in languages" :key="item.code" :value="item.code" :lang="item.code" :dir="direction(item.code)">
+                    {{ item.name }}
+                </option>
+            </select>
+        </label>
+        <span role="status">
+            {{ $tc(labels + '.current') }}
+            <bdi :lang="actual">{{ nativeName(actual) }}</bdi>
+            (<bdi dir="ltr">{{ actual }}</bdi>)
+        </span>
+        <button v-if="items.length" type="button" class="spm-toggle"
+                :aria-expanded="expanded ? 'true' : 'false'" aria-controls="spm-toc"
+                @click="toggleContents">
+            {{ $tc(labels + '.contents') }} {{ expanded ? '−' : '+' }}
+        </button>
+    </div>
+    <div class="spm-layout">
+        <div ref="pane" class="spm-pane" tabindex="0" @scroll.passive="track">
+            <p v-if="notice" role="status">{{ $tc(labels + '.missing') }}</p>
+            <p v-if="failed" role="alert">{{ $tc(labels + '.error') }}</p>
+            <p v-else-if="!html" role="status">{{ $tc(labels + '.loading') }}</p>
+            <article v-else ref="article" tabindex="-1" :lang="actual" :dir="direction(actual)"
+                     @click="follow" v-html="html"></article>
+            <div v-if="html && items.length" class="spm-sequence">
+                <button v-if="current > 0" type="button" @click="go(items[current - 1])">
+                    ← {{ items[current - 1].title }}
+                </button>
+                <button v-if="current + 1 < items.length" type="button" @click="go(items[current + 1])">
+                    {{ items[current + 1].title }} →
                 </button>
             </div>
-            <div class="spm-layout">
-                <div ref="pane" class="spm-pane" tabindex="0" @scroll.passive="track">
-                    <p v-if="notice" role="status">{{ $tc(labels + '.missing') }}</p>
-                    <p v-if="failed" role="alert">{{ $tc(labels + '.error') }}</p>
-                    <p v-else-if="!html" role="status">{{ $tc(labels + '.loading') }}</p>
-                    <article v-else ref="article" tabindex="-1" :lang="actual" :dir="direction(actual)"
-                             @click="follow" v-html="html"></article>
-                    <div v-if="html && items.length" class="spm-sequence">
-                        <button v-if="current > 0" type="button" @click="go(items[current - 1])">
-                            ← {{ items[current - 1].title }}
-                        </button>
-                        <button v-if="current + 1 < items.length" type="button" @click="go(items[current + 1])">
-                            {{ items[current + 1].title }} →
-                        </button>
-                    </div>
-                </div>
-                <nav v-if="items.length" v-show="expanded" id="spm-toc" class="spm-toc"
-                     :aria-label="$tc(labels + '.contents')">
-                    <template v-for="(item, index) in items" :key="item.id || item.anchor">
-                        <strong v-if="item.supplement && !items[index - 1]?.supplement">{{ $tc(labels + '.extra') }}</strong>
-                        <button type="button" :aria-current="index === current ? 'location' : undefined"
-                                :style="{ paddingLeft: (12 + item.depth * 16) + 'px' }" @click="go(item)">
-                            <bdi :lang="item.locale">{{ item.title }}</bdi>
-                            <small v-if="item.locale !== requested"> ({{ item.locale }})</small>
-                        </button>
-                    </template>
-                </nav>
-            </div>
         </div>
-    </template>
-</sw-page>
+        <nav v-if="items.length" v-show="expanded" id="spm-toc" class="spm-toc"
+             :aria-label="$tc(labels + '.contents')">
+            <template v-for="(item, index) in items" :key="item.id || item.anchor">
+                <strong v-if="item.supplement && !items[index - 1]?.supplement">{{ $tc(labels + '.extra') }}</strong>
+                <button type="button" :aria-current="index === current ? 'location' : undefined"
+                        :style="{ paddingLeft: (12 + item.depth * 16) + 'px' }" @click="go(item)">
+                    <bdi :lang="item.locale">{{ item.title }}</bdi>
+                    <small v-if="item.locale !== requested"> ({{ item.locale }})</small>
+                </button>
+            </template>
+        </nav>
+    </div>
+</div>

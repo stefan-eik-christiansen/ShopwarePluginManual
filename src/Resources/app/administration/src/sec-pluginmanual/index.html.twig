@@ -1,17 +1,27 @@
-<sw-page>
+<sw-page class="spm-page">
     <template #smart-bar-header>
         <h2>SecPluginManual</h2>
     </template>
-    <template #smart-bar-actions>
-        <sw-button
-            v-if="canReadManual"
-            :title="$tc('sec-pluginmanual-manual.newTab')"
-            @click="openManual"
-        >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/>
-            </svg>
-            {{ $tc('sec-pluginmanual-manual.action') }}
-        </sw-button>
+    <template #content>
+        <div class="spm-workspace">
+            <mt-tabs
+                position-identifier="sec-pluginmanual-tabs"
+                :items="tabs"
+                :default-item="activeTab"
+                @new-item-active="selectTab"
+            />
+            <div v-show="activeTab === 'settings'" class="spm-panel" role="tabpanel"
+                 :aria-label="$tc('sec-pluginmanual-manual.settings')">
+                <sw-card-view>
+                    <sw-card :title="$tc('sec-pluginmanual-manual.settings')">
+                        <sw-text-field v-model:value="draft" :label="$tc('sec-pluginmanual-manual.settings')" />
+                    </sw-card>
+                </sw-card-view>
+            </div>
+            <div v-if="manualLoaded && canReadManual" v-show="activeTab === 'manual'"
+                 class="spm-panel" role="tabpanel" :aria-label="$tc('sec-pluginmanual-manual.action')">
+                <sec-pluginmanual-manual />
+            </div>
+        </div>
     </template>
 </sw-page>

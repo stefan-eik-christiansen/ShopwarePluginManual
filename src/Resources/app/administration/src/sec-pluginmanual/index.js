@@ -1,3 +1,4 @@
+import './tabs.scss';
 import { createPluginManual } from '../plugin-manual/index.js';
 import template from './index.html.twig';
 
@@ -12,14 +13,36 @@ Shopware.Component.register('sec-pluginmanual-index', {
     template,
     compatConfig: Shopware.compatConfig,
     inject: ['acl'],
+    data() {
+        return {
+            draft: '',
+            activeTab: 'settings',
+            manualLoaded: false,
+        };
+    },
     computed: {
         canReadManual() {
             return manual.canRead(this.acl);
         },
+        tabs() {
+            const items = [{ name: 'settings', label: this.$tc('sec-pluginmanual-manual.settings') }];
+            if (this.canReadManual) {
+                items.push({ name: 'manual', label: this.$tc('sec-pluginmanual-manual.action') });
+            }
+            return items;
+        },
+    },
+    created() {
+        this.selectTab(manual.initialTab(this.$route, this.acl));
     },
     methods: {
-        openManual() {
-            manual.open(this.$router, this.acl);
+        selectTab(name) {
+            if (name === 'manual' && this.canReadManual) {
+                this.manualLoaded = true;
+                this.activeTab = 'manual';
+            } else {
+                this.activeTab = 'settings';
+            }
         },
     },
 });

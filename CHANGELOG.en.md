@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.4] - 2026-12-20
+
+- Integrated Settings and Manual as native Shopware tabs.
+- Preserved unsaved input, chapter and language when switching tabs.
+
 ## [0.1.3] - 2026-12-20
 
 - Added a collapsible right-hand outline with nested chapters and automatic heading navigation.

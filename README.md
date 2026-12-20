@@ -35,22 +35,17 @@ A successful build does not establish conformance.
 
 ## Shopware 6.6 Administration
 
-The sample entry point in `src/Resources/app/administration/src/main.js` loads
-`sec-pluginmanual`. Its route prefix `sec.plugin` produces `sec.plugin.index`
-and `sec.plugin.manual`. After integration, visit `#/sec/pluginmanual/index`.
-The manual button opens a new tab, leaving the editor in its original tab.
+The sample in `src/Resources/app/administration/src/sec-pluginmanual/` uses
+Shopware's native `mt-tabs`. Open `#/sec/pluginmanual/index` for **Settings**.
+**Manual** loads on first use. Both panels remain mounted when switching tabs.
+Reloading the page discards unsaved input. Direct links open the **Manual** tab.
 
-To test in an extension without an Administration module, also copy the contents of
-`src/Resources/app/administration/src/` to the corresponding directory.
-Run the manual build before the Shopware Administration build.
-
-For an existing module, copy only `plugin-manual/` from that directory and adapt
-your registration as shown in `sec-pluginmanual/index.js`. Keep your existing module
-name and route prefix. Add the button, permission check and method to your existing
-page. Adjust the snippet key and `administration.route` in the manifest.
-Set `privilege` to an existing read permission if needed and `parentRoute` to
-a view accessible with that permission. The example requires no additional privilege.
-Static content is public and must never contain confidential information.
+For an existing module, copy `plugin-manual/` and extend your tabs following
+the example. Use your module name, corresponding snippet key and a unique
+`position-identifier`. Adjust the component tag and `administration.route`.
+Set `hostComponent` if your tab host differs from `<module>-index`.
+Apply the host's access controls to both routes. Use `privilege` to restrict
+manual access if needed. Static manuals must not contain confidential data.
 
 ## Language selection
 

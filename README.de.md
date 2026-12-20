@@ -39,25 +39,20 @@ Ein erfolgreicher Build belegt keine Konformität.
 
 ## Administration in Shopware 6.6
 
-Das Beispiel in `src/Resources/app/administration/src/main.js` lädt das Modul
-`sec-pluginmanual`. Sein Namenspräfix `sec.plugin` ergibt die Routen
-`sec.plugin.index` und `sec.plugin.manual`. Die Beispielseite ist nach der
-Integration unter `#/sec/pluginmanual/index` erreichbar. Der Button öffnet
-die Anleitung in einem neuen Tab. Der vorherige Tab behält die Eingaben.
+Das Beispiel in `src/Resources/app/administration/src/sec-pluginmanual/` verwendet
+Shopwares native `mt-tabs`. Unter `#/sec/pluginmanual/index` öffnet sich
+**Einstellungen**. **Anleitung** lädt den Inhalt beim ersten Aufruf.
+Beide Ansichten bleiben beim Wechsel erhalten. Ein Neuladen der Seite verwirft
+ungespeicherte Eingaben. Direktlinks öffnen den Reiter **Anleitung**.
 
-Für den Test in einer Erweiterung ohne eigenes Admin-Modul kopierst du zusätzlich
-den Inhalt von `src/Resources/app/administration/src/` in das entsprechende
-Verzeichnis. Führe zuerst den Manual-Build und danach den Administration-Build
-der Shopware-Installation aus.
-
-Bei einem bestehenden Modul übernimmst du nur `plugin-manual/` und ergänzt deine
-Modulregistrierung wie im Beispiel `sec-pluginmanual/index.js`. Behalte den
-vorhandenen Modulnamen und das bisherige Routenpräfix. Übernimm Button, ACL-Prüfung
-und Methode in die vorhandene Seite. Passe den Snippet-Schlüssel und
-`administration.route` im Manifest an. Setze bei Bedarf `privilege` auf das
-vorhandene Leserecht und `parentRoute` auf eine dafür zugängliche Ansicht.
-Das Beispiel verwendet kein zusätzliches Recht. Inhalte sind als statische
-Dateien öffentlich und dürfen keine vertraulichen Daten enthalten.
+Übernimm für ein bestehendes Modul `plugin-manual/` und ergänze die vorhandenen
+Tabs anhand der Beispieldateien. Verwende den eigenen Modulnamen, den passenden
+Snippet-Schlüssel und eine eindeutige `position-identifier`. Passe die Referenz
+auf die Komponente im Template und `administration.route` im Manifest an.
+Setze `hostComponent` auf die Komponente mit den Tabs, falls ihr Name von
+`<modul>-index` abweicht. Übernimm die Zugriffskontrolle für beide Routen.
+`privilege` kann das Leserecht für die Anleitung einschränken.
+Statische Anleitungen dürfen keine vertraulichen Daten enthalten.
 
 ## Sprachwahl
 

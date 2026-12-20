@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.4] - 2026-12-20
+
+- Einstellungen und Anleitung als native Shopware-Reiter integriert.
+- Ungespeicherte Eingaben, Kapitel und Sprache beim Reiterwechsel erhalten.
+
 ## [0.1.3] - 2026-12-20
 
 - Einklappbares Inhaltsverzeichnis rechts mit Kapitelhierarchie und automatischer Gliederung ergänzt.

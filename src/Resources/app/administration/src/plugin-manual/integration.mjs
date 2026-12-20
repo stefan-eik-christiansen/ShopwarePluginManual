@@ -1,4 +1,4 @@
-export function createPluginManual({ module, title, routePrefixName, parentRoute, privilege }, register, loadPage) {
+export function createPluginManual({ module, title, routePrefixName, parentRoute, privilege, hostComponent }, register, loadPage) {
     const prefix = routePrefixName || module.split('-').join('.');
     const name = prefix + '.manual';
     const component = module + '-manual';
@@ -10,12 +10,12 @@ export function createPluginManual({ module, title, routePrefixName, parentRoute
 
     return {
         name,
-        route: { component, path: 'manual', meta },
+        component,
+        route: { component: hostComponent || module + '-index', path: 'manual', meta },
         canRead: acl => !privilege || acl.can(privilege),
-        open(router, acl) {
-            if (privilege && !acl.can(privilege)) return;
-            const { href } = router.resolve({ name });
-            window.open(href, '_blank', 'noopener,noreferrer');
+        initialTab(route, acl) {
+            const direct = route.name === name || route.query?.chapter || route.query?.document;
+            return direct && (!privilege || acl.can(privilege)) ? 'manual' : 'settings';
         },
     };
 }

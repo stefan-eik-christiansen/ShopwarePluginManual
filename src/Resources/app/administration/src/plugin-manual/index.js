@@ -16,12 +16,8 @@ export function createPluginManual(options) {
                 return createPage({ ...settings, key });
             } catch {
                 return {
-                    template: '<div><p role="alert">{{ $tc(message) }}</p><router-link :to="back">{{ $tc(label) }}</router-link></div>',
-                    data: () => ({
-                        message: key + '.error',
-                        label: key + '.back',
-                        back: { name: settings.parentPath },
-                    }),
+                    template: '<p role="alert">{{ $tc(message) }}</p>',
+                    data: () => ({ message: key + '.error' }),
                 };
             }
         },

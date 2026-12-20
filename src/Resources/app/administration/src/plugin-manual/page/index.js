@@ -4,15 +4,13 @@ import { defaultLocale, fallbackLocales, catalog, loaders } from '../generated/i
 import { direction, localeOrder, nativeName, normalizeLocale } from '../locale.mjs';
 import { navigation, outline } from '../navigation.mjs';
 
-export default function createPage({ key, title, parentPath }) {
+export default function createPage({ key }) {
     return {
         template,
         compatConfig: Shopware.compatConfig,
         data() {
             return {
-                title,
                 labels: key,
-                parentPath,
                 failed: false,
                 notice: false,
                 expanded: !window.matchMedia('(max-width: 760px)').matches,
@@ -87,7 +85,7 @@ export default function createPage({ key, title, parentPath }) {
                     pane.scrollTop = heading ? heading.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop : 0;
                     this.current = this.items.findIndex(item => item.entry === this.entry && item.locale === locale &&
                         (item.anchor || '') === anchor);
-                    if (chapter || section || document) (heading || article).focus({ preventScroll: true });
+                    if (article.getClientRects().length && (chapter || section || document)) (heading || article).focus({ preventScroll: true });
                 } catch {
                     if (request === this.requestId) this.failed = true;
                 }

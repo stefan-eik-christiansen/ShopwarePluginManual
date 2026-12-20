@@ -1,0 +1,12 @@
+.spm-page .spm-workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.spm-page .spm-panel {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}

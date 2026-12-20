@@ -32,22 +32,17 @@ test('host prefix and return route remain configurable', () => {
     assert.equal(manual.route.meta.parentPath, 'vendor.example.settings');
 });
 
-test('ACL and opening in a separate tab without changing editor route', t => {
-    const calls = [];
-    globalThis.window = { open: (...args) => calls.push(args) };
-    t.after(() => delete globalThis.window);
+test('native tabs respect ACL and direct chapter links', () => {
     const manual = createPluginManual({ ...options, privilege: 'example.viewer' }, () => {});
-    const router = {
-        resolve({ name }) {
-            assert.equal(name, 'sec.plugin.manual');
-            return { href: '#/sec/pluginmanual/manual' };
-        },
-    };
+    const allow = { can: value => value === 'example.viewer' };
+    const deny = { can: () => false };
+    assert.equal(manual.route.component, 'sec-pluginmanual-index');
     assert.equal(manual.route.meta.privilege, 'example.viewer');
-    manual.open(router, { can: () => false });
-    assert.equal(calls.length, 0);
-    manual.open(router, { can: privilege => privilege === 'example.viewer' });
-    assert.deepEqual(calls, [['#/sec/pluginmanual/manual', '_blank', 'noopener,noreferrer']]);
+    assert.equal(manual.initialTab({ name: manual.name }, deny), 'settings');
+    assert.equal(manual.initialTab({ name: manual.name }, allow), 'manual');
+    assert.equal(manual.initialTab({ name: 'sec.plugin.index' }, allow), 'settings');
+    assert.equal(manual.initialTab({ query: { chapter: 'help' } }, allow), 'manual');
+    assert.equal(manual.canRead(deny), false);
 });
 
 test('matching English and German labels', () => {
