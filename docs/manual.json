@@ -1,0 +1,13 @@
+{
+    "$schema": "https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/schema/0.1.0/manual.schema.json",
+    "specificationVersion": "0.1.0",
+    "defaultLocale": "en-GB",
+    "manuals": {
+        "de-DE": {
+            "entry": "de-DE/manual.md"
+        },
+        "en-GB": {
+            "entry": "en-GB/manual.md"
+        }
+    }
+}

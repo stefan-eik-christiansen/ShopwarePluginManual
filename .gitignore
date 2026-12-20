@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+npm-debug.log*
+/src/Resources/app/administration/src/plugin-manual/generated/
