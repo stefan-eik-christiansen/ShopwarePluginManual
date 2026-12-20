@@ -3,7 +3,7 @@
     "loading": "Loading manual…",
     "error": "The manual could not be loaded.",
     "language": "Language",
-    "automatic": "Automatic",
+    "automatic": "Automatic language selection",
     "contents": "Contents",
     "extra": "Additional chapters",
     "missing": "Target not found. Showing the start of the document.",

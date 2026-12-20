@@ -21,7 +21,7 @@ export default function createPage({ key }) {
                 actual: '',
                 headings: [],
                 current: -1,
-                languages: Object.keys(catalog).sort().map(code => ({ code, name: nativeName(code) })),
+                languages: Object.keys(catalog).sort().map(code => ({ code, name: code === 'de-DE' ? 'Deutsch ( Deutschland )' : code === 'en-GB' ? 'British English' : nativeName(code) })),
             };
         },
         computed: {

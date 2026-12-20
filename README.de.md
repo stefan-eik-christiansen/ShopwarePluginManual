@@ -56,6 +56,8 @@ Statische Anleitungen dürfen keine vertraulichen Daten enthalten.
 
 ## Sprachwahl
 
+Bei mehrsprachigen Anleitungen findest du die Sprachwahl im Inhaltsverzeichnis. Fehlt das Verzeichnis, erscheint die Auswahl über der Anleitung.
+
 Die automatische Auswahl folgt der Sprache der Administration. Die Anleitung
 bevorzugt eine exakte Übereinstimmung, dann Schriftvariante und Basissprache,
 danach passende regionale Varianten. Erst dann folgen die Herstellerpräferenzen

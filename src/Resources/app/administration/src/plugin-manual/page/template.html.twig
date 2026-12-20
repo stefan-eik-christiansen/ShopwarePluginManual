@@ -1,14 +1,13 @@
 <div class="spm-content" :class="{ 'spm-has-toc': items.length }">
     <div class="spm-toolbar">
-        <label class="spm-language" v-if="languages.length > 1">
-            {{ $tc(labels + '.language') }}
-            <select v-model="selection">
+        <div class="spm-language" v-if="!items.length && languages.length > 1">
+            <select v-model="selection" :aria-label="$tc(labels + '.language')">
                 <option value="">{{ $tc(labels + '.automatic') }}</option>
                 <option v-for="item in languages" :key="item.code" :value="item.code" :lang="item.code" :dir="direction(item.code)">
                     {{ item.name }}
                 </option>
             </select>
-        </label>
+        </div>
         <div v-if="items.length" class="spm-toc-header" :class="{ 'spm-expanded': expanded }">
             <h3 id="spm-toc-title">{{ $tc(labels + '.contents') }}</h3>
             <button type="button" class="spm-toggle"
@@ -36,6 +35,14 @@
         </div>
         <nav v-if="items.length" v-show="expanded" id="spm-toc" class="spm-toc"
              aria-labelledby="spm-toc-title">
+            <div class="spm-language" v-if="languages.length > 1">
+                <select v-model="selection" :aria-label="$tc(labels + '.language')">
+                    <option value="">{{ $tc(labels + '.automatic') }}</option>
+                    <option v-for="item in languages" :key="item.code" :value="item.code" :lang="item.code" :dir="direction(item.code)">
+                        {{ item.name }}
+                    </option>
+                </select>
+            </div>
             <template v-for="(item, index) in items" :key="item.id || item.anchor">
                 <strong v-if="item.supplement && !items[index - 1]?.supplement">{{ $tc(labels + '.extra') }}</strong>
                 <button type="button" :aria-current="index === current ? 'location' : undefined"

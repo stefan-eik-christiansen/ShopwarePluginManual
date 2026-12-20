@@ -49,6 +49,8 @@ manual access if needed. Static manuals must not contain confidential data.
 
 ## Language selection
 
+For multilingual manuals, open the table of contents to choose a language. Without a table of contents, the selector appears above the manual.
+
 Automatic selection follows the Administration language. The manual tries
 an exact match, then the script and base language, then compatible regional
 variants. Manufacturer preferences and the default language follow.

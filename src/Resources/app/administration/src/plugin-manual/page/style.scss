@@ -1,4 +1,5 @@
 .spm-page .spm-content {
+    background: #fff;
     --spm-toc-width: clamp(280px, 30%, 340px);
     display: flex;
     flex-direction: column;
@@ -16,13 +17,12 @@
 }
 
 .spm-page .spm-language {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    padding: 0 4px 12px 12px;
+}
+
+.spm-page .spm-toolbar > .spm-language {
     margin-right: auto;
-    max-width: 100%;
-    padding: 12px 0 12px var(--spm-start, 16px);
+    padding: 12px var(--spm-start, 16px);
 }
 
 .spm-page .spm-toc-header {
@@ -37,7 +37,7 @@
 }
 
 .spm-page .spm-toc-header.spm-expanded {
-    background: #fff;
+    background: #f9fafb;
     box-shadow: inset 1px 0 #d1d9e0;
 }
 
@@ -57,6 +57,12 @@
     font: inherit;
     max-width: 100%;
     padding: 6px 12px;
+}
+
+.spm-page .spm-language select {
+    background: #fff;
+    box-sizing: border-box;
+    width: 100%;
 }
 
 .spm-page .spm-content .spm-toggle {
@@ -115,7 +121,7 @@
 }
 
 .spm-page .spm-toc {
-    background: #fff;
+    background: #f9fafb;
     border-left: 1px solid #d1d9e0;
     flex: 0 0 var(--spm-toc-width);
     overflow: auto;
