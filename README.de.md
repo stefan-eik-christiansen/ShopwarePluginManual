@@ -21,21 +21,16 @@ npm run check:manual
 npm test
 ```
 
-## ZIP-Archive bauen
+## ZIP-Archive für Releases
 
-Im Git-Checkout mit Node.js 24, npm, Git, zip und unzip ausführen.
+Im Git-Checkout mit installierten npm-Abhängigkeiten, zip und unzip arbeiten.
+Neue Dateien vorab mit `git add` aufnehmen.
 
-```bash
-npm ci --include=dev --ignore-scripts &&
-npm run build:release
-```
+1. `npm run build:prepare` prüft die Anleitung, führt die Tests aus und erstellt das Entwickler-ZIP und die Plugin-Quellen unter `dist/`.
+2. Kompiliere `dist/SecPluginManual` mit deinem üblichen Shopware-Admin-Build. Übernimm bei einem externen Build den vollständigen Ordner `src/Resources/public/administration/` einschließlich aller Chunks an dieselbe Stelle unter `dist/SecPluginManual/`.
+3. `npm run package:release` prüft Quellen und Einstiegspunkte und erstellt das Plugin-ZIP in `dist/`.
 
-Der Build prüft die Anleitung, führt die Tests aus und erstellt unter `dist/` zwei ZIPs.
-`ShopwarePluginManual` enthält die Quellen für Entwickler. `SecPluginManual` enthält das
-Beispielplugin mit kompilierten Admin-Dateien für Shopware 6.6. Die Versionen stammen aus
-`package.json` und der `composer.json` des Beispiels. Gleichnamige Archive werden ersetzt.
-Der Build liest die aktuellen Inhalte der von Git erfassten Dateien. Neue Dateien vorab
-mit `git add` aufnehmen. Vor der Veröffentlichung den Upload in einem Testshop prüfen.
+Eine erneute Vorbereitung verschiebt den bisherigen Plugin-Ordner nach `dist/previous-*/`. Verwende nur Archive aus erfolgreichen Durchläufen.
 
 ## Verwendung
 

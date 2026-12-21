@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Vorbereitung und Verpackung getrennt. Die Administration wird mit dem bestehenden Shopware-Build kompiliert.
 - ZIP-Build mit kompilierten Admin-Dateien für das Beispielplugin ergänzt.
 - Beispielplugin unter `examples/SecPluginManual` integriert. Anleitung und Beispieldokumente bleiben zentral im Repository.
 - Admin-Dateien unter `Resources/public/administration/` abgelegt und beide Einstiegspunkte im ZIP geprüft.

@@ -1,9 +1,7 @@
 import { execFileSync } from 'node:child_process';
-import { copyFile, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compile } from 'sass';
-import webpack from 'webpack';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = join(root, 'dist');
@@ -14,7 +12,9 @@ const admin = 'src/Resources/app/administration/src/';
 const manual = admin + 'plugin-manual/';
 const generated = manual + 'generated/';
 const assets = 'src/Resources/public/administration';
-const entry = 'sec-plugin-manual';
+const mode = process.argv[2];
+const work = join(dist, demo);
+if (!['prepare', 'package'].includes(mode)) throw Error('Expected prepare or package');
 
 async function version(path) {
     const { version } = JSON.parse(await readFile(join(root, path), 'utf8'));
@@ -29,33 +29,31 @@ async function copy(file, target) {
     await copyFile(source, target);
 }
 
-async function buildAdmin(plugin) {
-    const src = join(plugin, admin);
-    const output = join(plugin, assets);
-    const stats = await new Promise((resolve, reject) => {
-        webpack({
-            mode: 'production',
-            context: src,
-            entry: './main.js',
-            module: { rules: [{ test: /\.(twig|scss)$/, type: 'asset/source' }] },
-            output: {
-                path: join(output, 'js'),
-                filename: entry + '.js',
-                chunkFilename: 'chunks/[contenthash].js',
-                publicPath: 'auto',
-                uniqueName: entry,
-            },
-        }, (error, result) => error ? reject(error) : resolve(result));
-    });
-    if (stats.hasErrors() || stats.hasWarnings()) throw Error(stats.toString('errors-warnings'));
+async function checkSources(expected, actual) {
+    for (const item of await readdir(expected, { withFileTypes: true })) {
+        const a = join(expected, item.name);
+        const b = join(actual, item.name);
+        if ((await lstat(b)).isSymbolicLink()) throw Error('Unexpected symlink: ' + b);
+        if (item.isDirectory()) await checkSources(a, b);
+        else if (!(await readFile(a)).equals(await readFile(b))) throw Error('Re-run build:prepare. Changed file: ' + b);
+    }
+}
 
-    // Collect styles from all modules, including the lazy manual page.
-    const styles = [...stats.compilation.fileDependencies].filter(file => file.endsWith('.scss')).sort();
-    const css = styles.map(file => compile(file, { style: 'compressed' }).css).join('\n');
-    if (!css.includes('.spm-pane') || !css.includes('.spm-workspace')) throw Error('Missing styles');
-    await mkdir(join(output, 'css'), { recursive: true });
-    await writeFile(join(output, 'css', entry + '.css'), css + '\n');
-    if (!(await readdir(join(output, 'js/chunks'))).length) throw Error('Missing manual chunks');
+async function includeAdmin(plugin) {
+    if (!(await lstat(work)).isDirectory()) throw Error('Run build:prepare first');
+    await checkSources(plugin, work);
+    const source = join(work, assets);
+    for (const path of ['src/Resources/public', assets]) {
+        if (!(await lstat(join(work, path))).isDirectory()) throw Error('Expected directory: ' + path);
+    }
+    await cp(source, join(plugin, assets), {
+        recursive: true,
+        filter: async path => {
+            const info = await lstat(path);
+            if (!info.isDirectory() && !info.isFile()) throw Error('Unsupported asset: ' + path);
+            return !path.endsWith('.map') && !path.endsWith('/.DS_Store');
+        },
+    });
 }
 
 const files = execFileSync('git', ['ls-files', '-z', '--cached'], { cwd: root, encoding: 'utf8' })
@@ -77,26 +75,36 @@ try {
             await copy(generated + name, join(stage, folder, generated, name));
         }
     }
-    await buildAdmin(plugin);
-    const archives = [];
-    for (const [folder, manifest] of [[reference, 'package.json'], [demo, host + 'composer.json']]) {
-        const name = folder + '-' + await version(manifest) + '.zip';
-        execFileSync('zip', ['-q', '-X', '-r', name, folder], { cwd: stage });
-        execFileSync('unzip', ['-tq', name], { cwd: stage });
-        if (folder === demo) {
-            // Shopware 6.6 InfoController discovers only these exact entry points.
-            for (const ext of ['js', 'css']) {
-                const path = demo + '/src/Resources/public/administration/' + ext + '/sec-plugin-manual.' + ext;
-                const bytes = execFileSync('unzip', ['-p', name, path], { cwd: stage });
-                if (!bytes.length) throw Error('Empty Administration asset: ' + path);
-            }
+    if (mode === 'prepare') {
+        // Keep previous output intact until the new sources are ready.
+        const existing = await lstat(work).catch(error => {
+            if (error.code !== 'ENOENT') throw error;
+        });
+        if (existing) {
+            if (!existing.isDirectory()) throw Error('Expected build directory: ' + work);
+            const backup = await mkdtemp(join(dist, 'previous-'));
+            await rename(work, join(backup, demo));
+            console.log('Previous build saved in', backup);
         }
-        archives.push(name);
+        await rename(plugin, work);
+        console.log('Prepared', work);
+    } else {
+        await includeAdmin(plugin);
     }
-    for (const name of archives) {
-        await rename(join(stage, name), join(dist, name));
-        console.log('dist/' + name);
+    const [folder, manifest] = mode === 'prepare' ? [reference, 'package.json'] : [demo, host + 'composer.json'];
+    const name = folder + '-' + await version(manifest) + '.zip';
+    execFileSync('zip', ['-q', '-X', '-r', name, folder], { cwd: stage });
+    execFileSync('unzip', ['-tq', name], { cwd: stage });
+    if (folder === demo) {
+        // Shopware 6.6 InfoController discovers only these exact entry points.
+        for (const ext of ['js', 'css']) {
+            const path = demo + '/src/Resources/public/administration/' + ext + '/sec-plugin-manual.' + ext;
+            const bytes = execFileSync('unzip', ['-p', name, path], { cwd: stage });
+            if (!bytes.length) throw Error('Empty Administration asset: ' + path);
+        }
     }
+    await rename(join(stage, name), join(dist, name));
+    console.log('dist/' + name);
 } finally {
     await rm(stage, { recursive: true, force: true });
 }

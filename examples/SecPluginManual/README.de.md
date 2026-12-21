@@ -21,15 +21,7 @@ Lade das fertige Archiv `SecPluginManual-<Version>.zip` in einer Testinstallatio
 **Erweiterungen → Meine Erweiterungen** hoch. Installiere und aktiviere das Plugin.
 Die Admin-Dateien sind bereits kompiliert.
 
-Um das ZIP selbst zu bauen, im Git-Checkout von ShopwarePluginManual mit Node.js 24,
-npm, Git, zip und unzip ausführen.
-
-```bash
-npm ci --include=dev --ignore-scripts &&
-npm run build:release
-```
-
-Das Archiv liegt in `dist/`.
+Die Anleitung zum Bauen mit Shopware 6.6 steht in der deutschen README des Repositorys ShopwarePluginManual.
 
 ## Test
 

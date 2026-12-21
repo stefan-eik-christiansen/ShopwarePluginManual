@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.6] - 2026-12-21
+
+- Package Administration assets compiled by Shopware.
+
 ## [0.1.5] - 2026-12-21
 
 - Added ZIP packaging with compiled Administration assets for the demo plugin.

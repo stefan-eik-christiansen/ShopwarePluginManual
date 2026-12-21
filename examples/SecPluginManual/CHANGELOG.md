@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.6] - 2026-12-21
+
+- Admin-Dateien über Shopwares Build erzeugen und anschließend verpacken.
+
 ## [0.1.5] - 2026-12-21
 
 - ZIP-Build mit kompilierten Admin-Dateien für das Beispielplugin ergänzt.
