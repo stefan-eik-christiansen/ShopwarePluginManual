@@ -13,7 +13,7 @@ const host = 'examples/' + demo + '/';
 const admin = 'src/Resources/app/administration/src/';
 const manual = admin + 'plugin-manual/';
 const generated = manual + 'generated/';
-const assets = 'src/Resources/public/static';
+const assets = 'src/Resources/public/administration';
 const entry = 'sec-plugin-manual';
 
 async function version(path) {
@@ -83,6 +83,14 @@ try {
         const name = folder + '-' + await version(manifest) + '.zip';
         execFileSync('zip', ['-q', '-X', '-r', name, folder], { cwd: stage });
         execFileSync('unzip', ['-tq', name], { cwd: stage });
+        if (folder === demo) {
+            // Shopware 6.6 InfoController discovers only these exact entry points.
+            for (const ext of ['js', 'css']) {
+                const path = demo + '/src/Resources/public/administration/' + ext + '/sec-plugin-manual.' + ext;
+                const bytes = execFileSync('unzip', ['-p', name, path], { cwd: stage });
+                if (!bytes.length) throw Error('Empty Administration asset: ' + path);
+            }
+        }
         archives.push(name);
     }
     for (const name of archives) {

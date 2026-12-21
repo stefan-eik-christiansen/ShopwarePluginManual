@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## [0.1.5] - 2026-12-21
 
 - Added ZIP packaging with compiled Administration assets for the demo plugin.
+- Moved Administration assets to `Resources/public/administration/` and verified both entry points in the ZIP.
 
 ## [0.1.4] - 2026-12-20
 
@@ -14,26 +15,14 @@
 - Moved the show and hide control into the contents heading.
 - Kept the left text edge fixed when hiding the outline.
 
-## [0.1.4] - 2026-12-20
-
-- Moved language selection into the light grey table of contents and set the manual background to white.
-
 ## [0.1.2] - 2026-12-20
 
 - Integrated Settings and Manual as native Shopware tabs.
 - Preserved unsaved input, chapter and language when switching tabs.
 
-## [0.1.4] - 2026-12-20
-
-- Moved language selection into the light grey table of contents and set the manual background to white.
-
 ## [0.1.1] - 2026-12-20
 
 - Added 1.5 lines of spacing between the test page introduction and the input label.
-
-## [0.1.4] - 2026-12-20
-
-- Moved language selection into the light grey table of contents and set the manual background to white.
 
 ## [0.1.0] - 2026-12-20
 
