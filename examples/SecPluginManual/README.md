@@ -12,35 +12,23 @@ tab. The extension saves no values and makes no storefront changes.
 
 ## Requirements
 
-Shopware 6.6.x with an Administration build environment, Node.js 24 and npm.
+Shopware 6.6.x with access to extension management.
 
 ## Installation
 
-The example directory contains only the host plugin. Run the following in the ShopwarePluginManual repository root to assemble a fresh copy. The command stops if the target already exists.
+Upload the built `SecPluginManual-<version>.zip` archive in a test shop under
+**Extensions → My extensions**. Install and activate the plugin.
+The Administration assets are already compiled.
+
+To build the ZIP, run these commands in the ShopwarePluginManual Git checkout
+with Node.js 24, npm, Git, zip and unzip.
 
 ```bash
-(
-    set -eu
-    npm ci --include=dev --ignore-scripts
-    npm run build:manual
-    out=dist/SecPluginManual
-    mkdir -p dist
-    mkdir "$out"
-    cp -R examples/SecPluginManual/. "$out/"
-    cp -R docs "$out/"
-    cp -R src/Resources/app/administration/src/plugin-manual "$out/src/Resources/app/administration/src/"
-)
+npm ci --include=dev --ignore-scripts &&
+npm run build:release
 ```
 
-Copy `dist/SecPluginManual` to `custom/plugins/SecPluginManual` in a test installation. Run these commands in the Shopware root.
-
-```bash
-bin/console plugin:refresh &&
-bin/console plugin:install --activate SecPluginManual &&
-bin/console cache:clear &&
-bin/build-js.sh &&
-bin/console assets:install
-```
+The archive is in `dist/`.
 
 ## Test
 

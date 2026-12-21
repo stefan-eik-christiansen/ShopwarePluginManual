@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- ZIP-Build mit kompilierten Admin-Dateien für das Beispielplugin ergänzt.
 - Beispielplugin unter `examples/SecPluginManual` integriert. Anleitung und Beispieldokumente bleiben zentral im Repository.
 
 ## [0.1.6] - 2026-12-20

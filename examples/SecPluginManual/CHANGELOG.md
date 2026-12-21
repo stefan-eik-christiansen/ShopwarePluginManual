@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- ZIP-Build mit kompilierten Admin-Dateien für das Beispielplugin ergänzt.
+
 ## [0.1.4] - 2026-12-20
 
 - Sprachauswahl ins hellgraue Inhaltsverzeichnis verschoben und den Hintergrund der Anleitung auf Weiß gesetzt.

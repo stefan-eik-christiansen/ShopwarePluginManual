@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added ZIP packaging with compiled Administration assets for the demo plugin.
+
 ## [0.1.4] - 2026-12-20
 
 - Moved language selection into the light grey table of contents and set the manual background to white.

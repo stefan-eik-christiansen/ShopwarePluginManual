@@ -13,35 +13,23 @@ Erweiterung speichert keine Eingaben und ändert den Storefront nicht.
 
 ## Voraussetzungen
 
-Shopware 6.6.x mit Admin-Build, Node.js 24 und npm.
+Shopware 6.6.x mit Zugriff auf die Erweiterungsverwaltung.
 
 ## Installation
 
-Der Beispielordner enthält nur den Plugin-Teil. Für eine neue lokale Kopie im Stammverzeichnis von ShopwarePluginManual ausführen. Der Vorgang stoppt, wenn das Ziel bereits existiert.
+Lade das fertige Archiv `SecPluginManual-<Version>.zip` in einer Testinstallation unter
+**Erweiterungen → Meine Erweiterungen** hoch. Installiere und aktiviere das Plugin.
+Die Admin-Dateien sind bereits kompiliert.
+
+Um das ZIP selbst zu bauen, im Git-Checkout von ShopwarePluginManual mit Node.js 24,
+npm, Git, zip und unzip ausführen.
 
 ```bash
-(
-    set -eu
-    npm ci --include=dev --ignore-scripts
-    npm run build:manual
-    out=dist/SecPluginManual
-    mkdir -p dist
-    mkdir "$out"
-    cp -R examples/SecPluginManual/. "$out/"
-    cp -R docs "$out/"
-    cp -R src/Resources/app/administration/src/plugin-manual "$out/src/Resources/app/administration/src/"
-)
+npm ci --include=dev --ignore-scripts &&
+npm run build:release
 ```
 
-Kopiere `dist/SecPluginManual` nach `custom/plugins/SecPluginManual` einer Testinstallation. Führe im Shopware-Stammverzeichnis folgende Befehle aus.
-
-```bash
-bin/console plugin:refresh &&
-bin/console plugin:install --activate SecPluginManual &&
-bin/console cache:clear &&
-bin/build-js.sh &&
-bin/console assets:install
-```
+Das Archiv liegt in `dist/`.
 
 ## Test
 

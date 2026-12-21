@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added ZIP packaging with compiled Administration assets for the demo plugin.
 - Moved the demo host to `examples/SecPluginManual`. The manual and example documents remain shared.
 
 ## [0.1.6] - 2026-12-20
