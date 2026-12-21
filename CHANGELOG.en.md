@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Moved the demo host to `examples/SecPluginManual`. The manual and example documents remain shared.
+
 ## [0.1.6] - 2026-12-20
 
 - Moved language selection into the light grey table of contents and set the manual background to white.

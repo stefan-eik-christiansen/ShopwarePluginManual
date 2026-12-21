@@ -1,0 +1,8 @@
+{
+    "sec-pluginmanual-test": {
+        "title": "Manual test",
+        "input": "Test input",
+        "instruction": "Enter some text. Switch to Manual and then back to Settings. Your input is preserved.",
+        "hint": "This input is not saved."
+    }
+}

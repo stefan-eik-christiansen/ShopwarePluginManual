@@ -1,0 +1,8 @@
+{
+    "sec-pluginmanual-test": {
+        "title": "Anleitung testen",
+        "input": "Testeingabe",
+        "instruction": "Gib einen Text ein. Wechsle zu „Anleitung“ und anschließend zurück zu „Einstellungen“. Deine Eingabe bleibt erhalten.",
+        "hint": "Diese Eingabe wird nicht gespeichert."
+    }
+}

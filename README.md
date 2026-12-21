@@ -4,7 +4,7 @@
 
 Build a manual from Markdown as part of an existing Shopware extension.
 This early reference implementation targets the [independent specification draft 0.1.0](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/tree/v0.1.0).
-This example includes a build and an Administration module for an existing extension. It is not a standalone plugin.
+[Try the demo plugin](examples/SecPluginManual/README.md) · [Specification](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/)
 
 ## Installation and build
 
@@ -35,7 +35,7 @@ A successful build does not establish conformance.
 
 ## Shopware 6.6 Administration
 
-The sample in `src/Resources/app/administration/src/sec-pluginmanual/` uses
+The sample in `examples/SecPluginManual/src/Resources/app/administration/src/sec-pluginmanual/` uses
 Shopware's native `mt-tabs`. Open `#/sec/pluginmanual/index` for **Settings**.
 **Manual** loads on first use. Both panels remain mounted when switching tabs.
 Reloading the page discards unsaved input. Direct links open the **Manual** tab.

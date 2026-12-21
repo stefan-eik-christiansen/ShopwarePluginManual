@@ -13,8 +13,14 @@
             <div v-show="activeTab === 'settings'" class="spm-panel" role="tabpanel"
                  :aria-label="$tc('sec-pluginmanual-manual.settings')">
                 <sw-card-view>
-                    <sw-card :title="$tc('sec-pluginmanual-manual.settings')">
-                        <sw-text-field v-model:value="draft" :label="$tc('sec-pluginmanual-manual.settings')" />
+                    <sw-card :title="$tc('sec-pluginmanual-test.title')">
+                        <p class="spm-test-intro">{{ $tc('sec-pluginmanual-test.instruction') }}</p>
+                        <sw-text-field
+                            v-model:value="draft"
+                            :label="$tc('sec-pluginmanual-test.input')"
+                            :help-text="$tc('sec-pluginmanual-test.hint')"
+                        />
+                        <p>{{ draft }}</p>
                     </sw-card>
                 </sw-card-view>
             </div>

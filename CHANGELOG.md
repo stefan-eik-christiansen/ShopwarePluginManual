@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Beispielplugin unter `examples/SecPluginManual` integriert. Anleitung und Beispieldokumente bleiben zentral im Repository.
+
 ## [0.1.6] - 2026-12-20
 
 - Sprachauswahl ins hellgraue Inhaltsverzeichnis verschoben und den Hintergrund der Anleitung auf Weiß gesetzt.

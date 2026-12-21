@@ -4,7 +4,7 @@
 
 Erstelle die Anleitung einer Shopware-Erweiterung aus Markdown.
 Diese frühe Referenzimplementierung orientiert sich am [unabhängigen Entwurf 0.1.0](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/tree/v0.1.0).
-Das Beispiel enthält einen Build und ein Modul zum Einbetten in eine bestehende Erweiterung. Es ist kein eigenständig installierbares Plugin.
+[Beispielplugin ausprobieren](examples/SecPluginManual/README.de.md) · [Spezifikation](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/de/)
 
 ## Voraussetzungen
 
@@ -39,7 +39,7 @@ Ein erfolgreicher Build belegt keine Konformität.
 
 ## Administration in Shopware 6.6
 
-Das Beispiel in `src/Resources/app/administration/src/sec-pluginmanual/` verwendet
+Das Beispiel in `examples/SecPluginManual/src/Resources/app/administration/src/sec-pluginmanual/` verwendet
 Shopwares native `mt-tabs`. Unter `#/sec/pluginmanual/index` öffnet sich
 **Einstellungen**. **Anleitung** lädt den Inhalt beim ersten Aufruf.
 Beide Ansichten bleiben beim Wechsel erhalten. Ein Neuladen der Seite verwirft
