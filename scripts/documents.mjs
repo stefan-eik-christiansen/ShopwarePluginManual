@@ -2,12 +2,24 @@ import { readFile, realpath } from 'node:fs/promises';
 import { join, posix, sep } from 'node:path';
 import MarkdownIt from 'markdown-it';
 
-export function render(markdown, entry) {
+export function render(markdown, entry, image) {
     const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
     const links = [];
     const headings = [];
     const used = new Set();
-    md.renderer.rules.image = () => { throw Error('Images are not supported yet'); };
+    const renderImage = md.renderer.rules.image;
+    md.renderer.rules.image = (tokens, index, options, env, self) => {
+        const token = tokens[index];
+        const src = token.attrGet('src');
+        if (!image) throw Error('No local image resolver');
+        const { id, width, height } = image(entry, src);
+        token.attrs = token.attrs.filter(([name]) => name !== 'src');
+        token.attrSet('data-spm-image', id);
+        token.attrSet('width', String(width));
+        token.attrSet('height', String(height));
+        token.attrSet('decoding', 'async');
+        return renderImage(tokens, index, options, env, self);
+    };
     md.renderer.rules.link_open = (tokens, index, options, env, self) => {
         const link = tokens[index];
         const href = link.attrGet('href');
@@ -46,7 +58,7 @@ export function render(markdown, entry) {
     return { html, headings, links };
 }
 
-export async function collect(docs, manual) {
+export async function collect(docs, manual, image) {
     const targets = [{ entry: manual.entry }];
     const ids = new Set();
     function visit(chapters = []) {
@@ -65,7 +77,7 @@ export async function collect(docs, manual) {
             if (!source.startsWith(docs + sep)) throw Error('Entry outside docs');
             const markdown = await readFile(source, 'utf8');
             if (!markdown.trim()) throw Error('Empty manual: ' + entry);
-            const { html, headings, links } = render(markdown, entry);
+            const { html, headings, links } = render(markdown, entry, image);
             documents[entry] = { html, headings };
             targets.push(...links);
         }

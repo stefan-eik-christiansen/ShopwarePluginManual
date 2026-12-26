@@ -1,18 +1,19 @@
-# Einstellungen
+# Die Anleitung verwenden
 
-| Feld | Wirkung |
-| --- | --- |
-| Abholort | Text unter den Warenkorbpositionen |
-| Hinweis anzeigen | Blendet den Text im gewählten Verkaufskanal ein oder aus |
+## Navigation
 
-## Hinweis ausblenden
+Wähle rechts ein Kapitel. **Ausblenden** gibt dem Text mehr Platz. Mit **Einblenden** öffnest du das Inhaltsverzeichnis wieder. Unter dem Text führen die Schaltflächen zum vorigen und nächsten Kapitel, sofern vorhanden.
 
-Deaktiviere **Hinweis anzeigen** und speichere die Einstellungen.
-Der Abholort bleibt für die spätere Verwendung erhalten.
+### Sprache
+
+Öffne das Inhaltsverzeichnis. Wähle unter der Überschrift **Deutsch** oder **British English**. Das Kapitel bleibt beim Sprachwechsel geöffnet. **Sprache automatisch** folgt der Administrationssprache. Fehlt eine passende Übersetzung, verwendet dieses Beispiel Englisch.
 
 ## Fehlerbehebung
 
-Fehlt der Hinweis, vergleiche den gewählten Verkaufskanal mit der geöffneten
-Storefront. Prüfe, ob der Warenkorb eine Position enthält und der Abholort ausgefüllt ist.
+| Beobachtung | Lösung |
+| --- | --- |
+| Die Sprachwahl fehlt. | Blende das Inhaltsverzeichnis ein. |
+| Die Eingabe ist leer. | Wiederhole den Test ohne Neuladen und bleibe in den beiden Reitern. |
+| Ein Kapitel fehlt. | Öffne das Inhaltsverzeichnis und wähle ein verfügbares Kapitel. |
 
-[Zurück zu den ersten Schritten](../manual.md#hinweis-einrichten)
+[Zurück zur Testeingabe](../manual.md#testeingabe) · [Spezifikation lesen](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/de/)

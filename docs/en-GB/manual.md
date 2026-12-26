@@ -1,13 +1,16 @@
-# Pickup notice
+# SecPluginManual
 
-Show customers where to collect their order in the cart.
+Use this demo to check that an unsaved value survives a visit to the manual.
 
-## Set up the notice
+## Test input
 
-1. Open **Pickup notice** and select the sales channel.
-2. Enter a **Pickup location**, for example “Service desk, ground floor”.
-3. Enable **Show notice** and save.
+1. Open **Settings → Extensions → Manual test**.
+2. In **Settings**, enter a sample value such as `North Sea` in **Test input**.
+3. Switch to **Manual** and open [Navigation](chapters/settings.md#navigation).
+4. Return to **Settings**. The field should still contain `North Sea`.
 
-Add a product to the cart in that sales channel. The pickup location appears below the cart items.
+![Switch from the input field to the manual and back to the unchanged text](assets/tab-test.png "Test switching tabs")
+
+**Important:** The plugin does not save the text. Reloading or leaving the page clears the field. Use sample data only.
 
 [Troubleshooting](chapters/settings.md#troubleshooting)

@@ -41,8 +41,26 @@ Merge the npm scripts and development dependencies into your own package and upd
 Copy `tests/manual.test.mjs` to run the example tests with the original fixture.
 
 This build supports Markdown documents, internal document links and external HTTPS links.
-Raw HTML is escaped. Images are not supported yet.
+Raw HTML is escaped.
 A successful build does not establish conformance.
+
+### Local images
+
+Store shared PNG, WebP and JPEG files in `docs/assets/` and localized images in
+`docs/{locale}/assets/`. Paths are relative to the current Markdown document.
+Example for `docs/en-GB/manual.md`:
+
+```markdown
+![Switch between Settings and Manual](assets/tab-test.png "Switching tabs")
+```
+
+The title is optional. Describe the image’s purpose in the alternative text.
+Use `../assets/map.webp` here for a shared image. The path explicitly selects the
+file. The build rejects remote images, checks format and dimensions with the
+`image-size` development dependency and generates one module per distinct image.
+Include all generated modules in the Administration build. Images load near
+the viewport. The Content Security Policy must allow `data:` images for this
+renderer. SVG, AVIF and video are not implemented yet.
 
 ## Shopware 6.6 integration
 

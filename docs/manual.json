@@ -7,62 +7,66 @@
     },
     "manuals": {
         "de-DE": {
+            "title": "Anleitung testen",
             "entry": "de-DE/manual.md",
             "chapters": [
                 {
                     "id": "start",
-                    "title": "Einrichtung",
+                    "title": "Testeingabe",
                     "entry": "de-DE/manual.md",
-                    "anchor": "hinweis-einrichten"
+                    "anchor": "testeingabe"
                 },
                 {
-                    "id": "settings",
-                    "title": "Einstellungen",
+                    "id": "navigation",
+                    "title": "Navigation",
                     "entry": "de-DE/chapters/settings.md",
+                    "anchor": "navigation",
                     "children": [
                         {
-                            "id": "hide",
-                            "title": "Hinweis ausblenden",
+                            "id": "language",
+                            "title": "Sprache",
                             "entry": "de-DE/chapters/settings.md",
-                            "anchor": "hinweis-ausblenden"
-                        },
-                        {
-                            "id": "help",
-                            "title": "Fehlerbehebung",
-                            "entry": "de-DE/chapters/settings.md",
-                            "anchor": "fehlerbehebung"
+                            "anchor": "sprache"
                         }
                     ]
+                },
+                {
+                    "id": "help",
+                    "title": "Fehlerbehebung",
+                    "entry": "de-DE/chapters/settings.md",
+                    "anchor": "fehlerbehebung"
                 }
             ]
         },
         "en-GB": {
+            "title": "Manual test",
             "entry": "en-GB/manual.md",
             "chapters": [
                 {
                     "id": "start",
-                    "title": "Setup",
+                    "title": "Test input",
                     "entry": "en-GB/manual.md",
-                    "anchor": "set-up-the-notice"
+                    "anchor": "test-input"
                 },
                 {
-                    "id": "settings",
-                    "title": "Settings",
+                    "id": "navigation",
+                    "title": "Navigation",
                     "entry": "en-GB/chapters/settings.md",
+                    "anchor": "navigation",
                     "children": [
                         {
-                            "id": "hide",
-                            "title": "Hide the notice",
+                            "id": "language",
+                            "title": "Language",
                             "entry": "en-GB/chapters/settings.md",
-                            "anchor": "hide-the-notice"
-                        },
-                        {
-                            "id": "help",
-                            "title": "Troubleshooting",
-                            "entry": "en-GB/chapters/settings.md",
-                            "anchor": "troubleshooting"
+                            "anchor": "language"
                         }
                     ]
+                },
+                {
+                    "id": "help",
+                    "title": "Troubleshooting",
+                    "entry": "en-GB/chapters/settings.md",
+                    "anchor": "troubleshooting"
                 }
             ]
         }

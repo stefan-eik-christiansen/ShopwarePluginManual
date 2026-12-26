@@ -1,7 +1,7 @@
 # SecPluginManual
 
-This test plugin embeds **Plugin Manual for Shopware** 0.1.7 in the Administration.
-The pickup notice is sample documentation.
+This test plugin embeds **Plugin Manual for Shopware** 0.1.8 in the Administration.
+The manual explains how to test the input field and switch tabs.
 
 [Deutsch](README.de.md)
 

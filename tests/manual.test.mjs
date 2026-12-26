@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { readdirSync, cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -24,8 +24,8 @@ test('build, dynamic imports and freshness', async t => {
     assert.equal(run('--check').status, 0);
     const { manuals, defaultLocale } = await import(pathToFileURL(join(output, 'index.generated.js')));
     assert.equal(defaultLocale, 'en-GB');
-    assert.match(await manuals['en-GB'](), /Pickup notice/);
-    assert.match(await manuals['de-DE'](), /Abholhinweis/);
+    assert.match(await manuals['en-GB'](), /Test input/);
+    assert.match(await manuals['de-DE'](), /Testeingabe/);
     writeFileSync(join(dir, 'docs/de-DE/manual.md'), '# Neu');
     assert.equal(run('--check').status, 1);
 });
@@ -51,7 +51,7 @@ test('reject symlink outside docs', t => {
 
 test('escape raw HTML and protect external links', async t => {
     const { dir, run, output } = fixture(t);
-    writeFileSync(join(dir, 'docs/en-GB/manual.md'), '## Set up the notice\n\n<script>alert(1)</script>\n\n[Help](https://example.org)');
+    writeFileSync(join(dir, 'docs/en-GB/manual.md'), '## Test input\n\n<script>alert(1)</script>\n\n[Help](https://example.org)');
     assert.equal(run().status, 0);
     const { default: html } = await import(pathToFileURL(join(output, 'en-GB.generated.js')));
     assert.match(html, /&lt;script&gt;/);
@@ -88,8 +88,19 @@ test('reject duplicate chapter IDs and missing anchors', t => {
     chapters[1].children[0].id = chapters[0].id;
     save();
     assert.match(run().stderr, /Duplicate chapter ID/);
-    chapters[1].children[0].id = 'hide';
+    chapters[1].children[0].id = 'language';
     chapters[0].anchor = 'not-found';
     save();
     assert.match(run().stderr, /Missing anchor/);
+});
+
+test('image changes invalidate generated modules and clean obsolete assets', t => {
+    const { dir, run, output } = fixture(t);
+    assert.equal(run().status, 0);
+    const image = locale => join(dir, 'docs', locale, 'assets/tab-test.png');
+    writeFileSync(image('de-DE'), readFileSync(image('en-GB')));
+    assert.equal(run('--check').status, 1);
+    assert.equal(run().status, 0);
+    assert.equal(run('--check').status, 0);
+    assert.equal(readdirSync(output).filter(name => name.startsWith('asset-')).length, 1);
 });

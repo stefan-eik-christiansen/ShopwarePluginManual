@@ -45,8 +45,27 @@ Ergänze die npm-Skripte und Entwicklungsabhängigkeiten in deiner vorhandenen p
 Für die Tests mit den unveränderten Beispielen kopierst du zusätzlich `tests/manual.test.mjs`.
 
 Unterstützt werden Markdown-Dateien, interne Dokumentlinks und externe HTTPS-Links.
-HTML erscheint als Text. Bilder folgen später.
+HTML erscheint als Text.
 Ein erfolgreicher Build belegt keine Konformität.
+
+### Lokale Bilder
+
+Speichere gemeinsam genutzte PNG-, WebP- und JPEG-Dateien in `docs/assets/`.
+Für sprachabhängige Bilder verwende `docs/{locale}/assets/`. Gib den Pfad relativ
+zur aktuellen Markdown-Datei an. Beispiel für `docs/de-DE/manual.md`:
+
+```markdown
+![Wechsel zwischen Einstellungen und Anleitung](assets/tab-test.png "Reiterwechsel")
+```
+
+Der Titel ist optional. Beschreibe im Alternativtext die Information des Bildes.
+Ein gemeinsames Bild erreichst du hier über `../assets/karte.webp`. Der Pfad
+wählt das Bild explizit aus. Der Build lehnt externe Bilder ab, prüft Dateityp
+und Maße mit der Entwicklungsabhängigkeit `image-size` und erzeugt pro Bildinhalt
+ein eigenes Modul. Binde alle erzeugten Module in den Admin-Build ein. Die
+Administration lädt Bilder nahe dem sichtbaren Bereich nach. Die Bildausgabe
+benötigt `data:` für Bilder in der Content Security Policy. SVG, AVIF und
+Video sind noch nicht implementiert.
 
 ## Integration in Shopware 6.6
 

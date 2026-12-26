@@ -1,7 +1,7 @@
 # SecPluginManual
 
 Dieses Test-Plugin bindet die Referenzimplementierung **Plugin Manual for Shopware**
-0.1.7 in die Administration ein. Die Abholhinweise in der Anleitung sind Beispieldaten.
+0.1.8 in die Administration ein. Die Anleitung erklärt die Testeingabe und den Reiterwechsel.
 
 [English](README.md)
 

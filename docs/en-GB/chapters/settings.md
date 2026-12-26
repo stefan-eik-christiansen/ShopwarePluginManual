@@ -1,17 +1,19 @@
-# Settings
+# Using the manual
 
-| Field | Effect |
-| --- | --- |
-| Pickup location | Text customers see below the cart items |
-| Show notice | Shows or hides the text in the selected sales channel |
+## Navigation
 
-## Hide the notice
+Choose a chapter on the right. **Hide** gives the text more room. **Show** restores the table of contents. Buttons below the text open the previous and next chapters when available.
 
-Disable **Show notice** and save. The location remains available for later use.
+### Language
+
+Open the table of contents. Below its heading, choose **Deutsch** or **British English**. The current chapter stays open. **Automatic language selection** follows the Administration language. This demo uses English if no translation matches.
 
 ## Troubleshooting
 
-If the notice is missing, compare the selected sales channel with the storefront
-you opened. Check that the cart contains an item and the location is filled in.
+| Symptom | Solution |
+| --- | --- |
+| The language selector is missing. | Show the table of contents. |
+| The test input is empty. | Repeat the test using only the two tabs, without reloading. |
+| A chapter is missing. | Open the table of contents and choose an available chapter. |
 
-[Back to getting started](../manual.md#set-up-the-notice)
+[Back to test input](../manual.md#test-input) · [Read the specification](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/)

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.8] - 2026-12-26
+
+- Added local WebP, PNG and JPEG support with relative paths and deferred loading.
+- Replaced the sample content with a bilingual guide to the demo plugin and localized illustrations.
+
 ## [0.1.7] - 2026-12-26
 
 - Moved native tabs and alignment into the shared manual component. Added module-specific IDs, version-scoped styles and version metadata.

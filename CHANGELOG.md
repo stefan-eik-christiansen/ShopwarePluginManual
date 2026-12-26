@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.8] - 2026-12-26
+
+- Lokale Bilder in WebP, PNG und JPEG mit relativen Pfaden und verzögertem Laden ergänzt.
+- Beispielanleitung durch eine zweisprachige Anleitung zum Testplugin mit lokalisierten Abbildungen ersetzt.
+
 ## [0.1.7] - 2026-12-26
 
 - Native Reiter und Ausrichtung in die gemeinsame Anleitungskomponente verschoben. Modulbezogene IDs, versionsgebundene Styles und Versionsdaten ergänzt.

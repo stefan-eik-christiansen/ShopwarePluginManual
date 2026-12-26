@@ -1,6 +1,6 @@
 {
     "name": "shopware-plugin-manual-build",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "private": true,
     "license": "MIT",
     "scripts": {
@@ -13,6 +13,7 @@
     "devDependencies": {
         "ajv": "8.20.0",
         "ajv-formats": "3.0.1",
+        "image-size": "2.4.0",
         "markdown-it": "15.1.0"
     }
 }

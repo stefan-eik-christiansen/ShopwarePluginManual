@@ -1,7 +1,7 @@
 import metadata from '../version.json';
 import template from './template.html.twig';
 import './style.scss';
-import { defaultLocale, fallbackLocales, catalog, loaders } from '../generated/index.generated.js';
+import { defaultLocale, fallbackLocales, catalog, images, loaders } from '../generated/index.generated.js';
 import { direction, localeOrder, nativeName, normalizeLocale } from '../locale.mjs';
 import { navigation, outline } from '../navigation.mjs';
 
@@ -55,10 +55,40 @@ export default function createPage({ key }) {
                 },
             },
         },
+        beforeUnmount() {
+            this.requestId++;
+            this.imageObserver?.disconnect();
+        },
         methods: {
+            watchImages(article, request) {
+                const nodes = article.querySelectorAll('img[data-spm-image]');
+                if (!nodes.length) return;
+                const load = async node => {
+                    try {
+                        const { default: url } = await images[node.dataset.spmImage]();
+                        if (this.requestId === request) node.src = url;
+                    } catch {
+                        // Retain the native alt text when a chunk is unavailable.
+                        node.removeAttribute('src');
+                    }
+                };
+                if (!window.IntersectionObserver) {
+                    nodes.forEach(load);
+                    return;
+                }
+                this.imageObserver = new IntersectionObserver((entries, observer) => {
+                    for (const entry of entries) {
+                        if (!entry.isIntersecting) continue;
+                        observer.unobserve(entry.target);
+                        load(entry.target);
+                    }
+                }, { root: this.$refs.pane, rootMargin: '240px' });
+                nodes.forEach(node => this.imageObserver.observe(node));
+            },
             direction,
             nativeName,
             async load() {
+                this.imageObserver?.disconnect();
                 const request = ++this.requestId;
                 const { chapter, document, section } = this.$route.query;
                 const row = this.chapters.find(item => item.id === chapter);
@@ -81,6 +111,7 @@ export default function createPage({ key }) {
                     await this.$nextTick();
                     if (request !== this.requestId) return;
                     const article = this.$refs.article;
+                    this.watchImages(article, request);
                     const heading = Array.from(article.querySelectorAll('[id]')).find(el => el.id === key + '-heading-' + anchor);
                     if (anchor && !heading) this.notice = true;
                     const pane = this.$refs.pane;

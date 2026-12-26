@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { localImages } from './images.mjs';
 import { collect } from './documents.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -24,12 +25,13 @@ if (fallbackLocales.includes(manifest.defaultLocale) && fallbackLocales.at(-1) !
 }
 
 const files = new Map();
+const image = localImages(docs, files, Object.keys(manifest.manuals));
 const loaders = [];
 const catalog = {};
 for (const locale of Object.keys(manifest.manuals).sort()) {
     const { entry, chapters = [] } = manifest.manuals[locale];
     catalog[locale] = { entry, chapters };
-    const documents = await collect(docs, catalog[locale]);
+    const documents = await collect(docs, catalog[locale], image);
     const name = locale + '.generated.js';
     files.set(name, [
         'export const documents = ' + JSON.stringify(documents) + ';',
@@ -38,7 +40,11 @@ for (const locale of Object.keys(manifest.manuals).sort()) {
     ].join('\n'));
     loaders.push("    '" + locale + "': () => import('./" + name + "'),");
 }
+const assets = [...files.keys()].filter(name => name.startsWith('asset-')).sort();
 files.set('index.generated.js', [
+    'export const images = {',
+    ...assets.map(name => "    '" + name.slice(6, 70) + "': () => import('./" + name + "'),"),
+    '};',
     'export const defaultLocale = ' + JSON.stringify(manifest.defaultLocale) + ';',
     'export const fallbackLocales = ' + JSON.stringify(fallbackLocales) + ';',
     'export const catalog = ' + JSON.stringify(catalog) + ';',
@@ -53,7 +59,7 @@ const existing = await readdir(output).catch(error => {
     if (error.code === 'ENOENT') return [];
     throw error;
 });
-const obsolete = existing.filter(name => /^[a-z]{2,3}(?:-[A-Za-z0-9]+)*\.generated\.js$/.test(name) && !files.has(name));
+const obsolete = existing.filter(name => /^(?:asset-[a-f0-9]{64}|[a-z]{2,3}(?:-[A-Za-z0-9]+)*)\.generated\.js$/.test(name) && !files.has(name));
 if (process.argv.includes('--check')) {
     if (obsolete.length) throw Error('Obsolete modules: ' + obsolete.join(', '));
     for (const [name, content] of files) {
