@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Keep keyboard focus visible when the contents overlay the manual and increase link contrast.
 - Restyled both tab-switching illustrations to match the specification website.
 - Show the actual language of fallback content even with the contents closed and add French controls.
 - Report unsupported specification versions before schema validation, including the declared version.

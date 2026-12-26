@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Tastaturfokus bei überlagerndem Inhaltsverzeichnis im sichtbaren Bereich gehalten und Linkkontrast erhöht.
 - Beide Beispielgrafiken zum Reiterwechsel im Stil der Spezifikationswebsite gestaltet.
 - Abweichende Inhaltssprache auch bei geschlossenem Inhaltsverzeichnis angezeigt und französische Bedienelemente ergänzt.
 - Nicht unterstützte Spezifikationsversionen vor der Schemaprüfung mit Versionsangabe gemeldet.

@@ -6,6 +6,7 @@ import { direction, localeOrder, nativeName, normalizeLocale } from '../locale.m
 import { navigation, outline } from '../navigation.mjs';
 
 export default function createPage({ key }) {
+    const mobile = window.matchMedia('(max-width: 760px)');
     return {
         template,
         compatConfig: Shopware.compatConfig,
@@ -15,7 +16,8 @@ export default function createPage({ key }) {
                 version: metadata.version,
                 failed: false,
                 notice: false,
-                expanded: !window.matchMedia('(max-width: 760px)').matches,
+                expanded: !mobile.matches,
+                narrow: mobile.matches,
                 html: '',
                 selection: '',
                 requestId: 0,
@@ -27,6 +29,9 @@ export default function createPage({ key }) {
             };
         },
         computed: {
+            overlayOpen() {
+                return this.narrow && this.expanded && this.items.length > 0;
+            },
             requested() {
                 return this.selection || normalizeLocale(this.$i18n.locale);
             },
@@ -55,11 +60,20 @@ export default function createPage({ key }) {
                 },
             },
         },
+        mounted() {
+            mobile.addEventListener('change', this.updateWidth);
+        },
         beforeUnmount() {
+            mobile.removeEventListener('change', this.updateWidth);
             this.requestId++;
             this.imageObserver?.disconnect();
         },
         methods: {
+            updateWidth({ matches }) {
+                // Keep the focused reading position visible when the layout narrows.
+                if (matches && this.$refs.pane.contains(document.activeElement)) this.expanded = false;
+                this.narrow = matches;
+            },
             watchImages(article, request) {
                 const nodes = article.querySelectorAll('img[data-spm-image]');
                 if (!nodes.length) return;
@@ -118,7 +132,7 @@ export default function createPage({ key }) {
                     pane.scrollTop = heading ? heading.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop : 0;
                     this.current = this.items.findIndex(item => item.entry === this.entry && item.locale === locale &&
                         (item.anchor || '') === anchor);
-                    if (article.getClientRects().length && (chapter || section || document)) (heading || article).focus({ preventScroll: true });
+                    if (!this.overlayOpen && article.getClientRects().length && (chapter || section || document)) (heading || article).focus({ preventScroll: true });
                 } catch {
                     if (request === this.requestId) this.failed = true;
                 }
@@ -130,11 +144,12 @@ export default function createPage({ key }) {
                 const first = Array.from(nodes).find(node => node.getBoundingClientRect().bottom > origin);
                 const offset = first?.getBoundingClientRect().top;
                 this.expanded = !this.expanded;
+                this.$refs.toggle.focus({ preventScroll: true });
                 await this.$nextTick();
                 if (first?.isConnected) pane.scrollTop += first.getBoundingClientRect().top - offset;
             },
             go(item) {
-                if (window.matchMedia('(max-width: 760px)').matches) this.expanded = false;
+                if (this.narrow) this.expanded = false;
                 const query = { ...this.$route.query };
                 for (const key of ['chapter', 'document', 'section']) delete query[key];
                 if (item.id) query.chapter = item.id;

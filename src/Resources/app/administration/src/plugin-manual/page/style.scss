@@ -112,6 +112,16 @@
     max-width: none;
 }
 
+[data-spm-version="0.1.8"] .spm-pane article a {
+    color: #005b99;
+    text-decoration: underline;
+}
+
+[data-spm-version="0.1.8"].spm-content :is(a, button, select, .spm-pane):focus-visible {
+    outline: 2px solid #005b99;
+    outline-offset: -2px;
+}
+
 [data-spm-version="0.1.8"] .spm-pane article > * + * {
     margin-top: 1em;
 }

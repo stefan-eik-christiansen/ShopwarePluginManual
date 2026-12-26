@@ -10,7 +10,7 @@
         </div>
         <div v-if="items.length" class="spm-toc-header" :class="{ 'spm-expanded': expanded }">
             <h3 :id="labels + '-toc-title'">{{ $tc(labels + '.contents') }}</h3>
-            <button type="button" class="spm-toggle"
+            <button ref="toggle" type="button" class="spm-toggle"
                     :aria-expanded="expanded ? 'true' : 'false'" :aria-controls="labels + '-toc'"
                     @click="toggleContents">
                 {{ $tc(labels + (expanded ? '.hide' : '.show')) }}
@@ -22,7 +22,7 @@
         <bdi :lang="actual">{{ nativeName(actual) }} ({{ actual }})</bdi>
     </div>
     <div class="spm-layout">
-        <div ref="pane" class="spm-pane" tabindex="0" @scroll.passive="track">
+        <div ref="pane" class="spm-pane" :inert="overlayOpen ? '' : null" tabindex="0" @scroll.passive="track">
             <p v-if="notice" role="status">{{ $tc(labels + '.missing') }}</p>
             <p v-if="failed" role="alert">{{ $tc(labels + '.error') }}</p>
             <p v-else-if="!html" role="status">{{ $tc(labels + '.loading') }}</p>
