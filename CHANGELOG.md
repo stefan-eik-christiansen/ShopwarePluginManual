@@ -2,6 +2,10 @@
 
 ## Unveröffentlicht
 
+- Beide Beispielgrafiken zum Reiterwechsel im Stil der Spezifikationswebsite gestaltet.
+- Abweichende Inhaltssprache auch bei geschlossenem Inhaltsverzeichnis angezeigt und französische Bedienelemente ergänzt.
+- Nicht unterstützte Spezifikationsversionen vor der Schemaprüfung mit Versionsangabe gemeldet.
+
 - SecPluginManual übernimmt beim Zusammenstellen die Version der Referenzimplementierung. Separates Plugin-Archiv und eigenes Changelog entfallen.
 
 ## [0.1.8] - 2026-12-26

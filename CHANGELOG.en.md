@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Restyled both tab-switching illustrations to match the specification website.
+- Show the actual language of fallback content even with the contents closed and add French controls.
+- Report unsupported specification versions before schema validation, including the declared version.
+
 - SecPluginManual inherits the reference version during assembly. Removed separate demo packaging and changelogs.
 
 ## [0.1.8] - 2026-12-26

@@ -3,6 +3,7 @@
     "loading": "Loading manual…",
     "error": "The manual could not be loaded.",
     "language": "Language",
+    "contentLanguage": "Content in",
     "automatic": "Automatic language selection",
     "contents": "Contents",
     "extra": "Additional chapters",

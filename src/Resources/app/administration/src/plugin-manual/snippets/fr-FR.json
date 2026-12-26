@@ -1,0 +1,14 @@
+{
+    "action": "Manuel",
+    "loading": "Chargement du manuel…",
+    "error": "Impossible de charger le manuel.",
+    "language": "Langue",
+    "contentLanguage": "Contenu en",
+    "automatic": "Sélection automatique de la langue",
+    "contents": "Sommaire",
+    "extra": "Chapitres supplémentaires",
+    "missing": "Destination introuvable. Affichage du début du document.",
+    "settings": "Paramètres",
+    "hide": "Masquer",
+    "show": "Afficher"
+}

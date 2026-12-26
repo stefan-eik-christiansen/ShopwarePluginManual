@@ -65,6 +65,8 @@ Administration lädt Bilder nahe dem sichtbaren Bereich nach. Die Bildausgabe
 benötigt `data:` für Bilder in der Content Security Policy. SVG, AVIF und
 Video sind noch nicht implementiert.
 
+Für weitere Beispielgrafiken dienen die beiden `docs/{locale}/assets/tab-test.png` als Vorlage. Orientiere dich am hellen Design der Spezifikationswebsite mit Papierweiß `#f5f1e8`, dunkler Schrift `#20201e` und Signalorange `#e94b22`. Nutze Instrument Sans für Texte, Geist Mono für Nummern, feine Linien und einfache Symbole. Behalte beim Übersetzen die Anordnung bei.
+
 ## Integration in Shopware 6.6
 
 Kopiere `plugin-manual/` in den Administration-Quellordner deiner Erweiterung.
@@ -128,6 +130,23 @@ oberster Ebene `"fallbackLocales": ["de-DE", "en-GB"]` ergänzen.
 Bei `nl-NL` erscheint dann Deutsch, bei `en-US` Englisch.
 Jede Alternative muss in `manuals` vorhanden sein. Die Standardsprache
 darf nur am Ende stehen oder entfallen.
+
+### Weitere Sprachen der Administration
+
+Weicht die Sprache der Anleitung oder eines Kapitels von der gewünschten
+Sprache ab, steht die tatsächliche Sprache auch bei geschlossenem Verzeichnis
+über dem Text. Die Beschriftung folgt der Sprache der Administration.
+Du kannst die Bedienelemente unabhängig von der Anleitung übersetzen.
+
+1. Kopiere unter `src/Resources/app/administration/src/plugin-manual/`
+   etwa `snippets/en-GB.json` nach `snippets/it-IT.json` und übersetze alle Werte.
+2. Ergänze in der dortigen `index.js` den Import `import it from './snippets/it-IT.json';`
+   und registriere `Shopware.Locale.extend('it-IT', { [key]: it });` neben den anderen Sprachen.
+3. Ergänze die Locale im Beschriftungstest in `tests/administration.test.mjs`,
+   führe `npm test` aus und baue die Administration neu. Stelle die Administration
+   auf Italienisch, wähle die automatische Sprachwahl und schließe das Verzeichnis.
+   Prüfe die italienische Beschriftung und die tatsächliche Inhaltssprache.
+   Wähle eine verfügbare Anleitungssprache aus. Der Hinweis sollte verschwinden.
 
 ## Kapitel und Sprungmarken
 

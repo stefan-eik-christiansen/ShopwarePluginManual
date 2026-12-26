@@ -12,8 +12,17 @@ const output = join(root, 'src/Resources/app/administration/src/plugin-manual/ge
 const read = path => readFile(path, 'utf8');
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
-const validate = ajv.compile(JSON.parse(await read(new URL('./manual.schema.json', import.meta.url))));
+const schema = JSON.parse(await read(new URL('./manual.schema.json', import.meta.url)));
 const manifest = JSON.parse(await read(join(docs, 'manual.json')));
+const version = manifest?.specificationVersion;
+if (version !== undefined && typeof version !== 'string') {
+    throw Error('specificationVersion must be a string');
+}
+
+if (typeof version === 'string' && version !== schema.properties.specificationVersion.const) {
+    throw Error('Unsupported specificationVersion: ' + JSON.stringify(version));
+}
+const validate = ajv.compile(schema);
 if (!validate(manifest)) throw Error(ajv.errorsText(validate.errors));
 if (!Object.hasOwn(manifest.manuals, manifest.defaultLocale)) throw Error('Missing default locale');
 const fallbackLocales = manifest.fallbackLocales ?? [];

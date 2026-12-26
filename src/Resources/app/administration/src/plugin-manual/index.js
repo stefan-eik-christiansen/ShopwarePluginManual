@@ -1,12 +1,14 @@
 import { createTabs } from './tabs.js';
 import de from './snippets/de-DE.json';
 import en from './snippets/en-GB.json';
+import fr from './snippets/fr-FR.json';
 import { createPluginManual as configure } from './integration.mjs';
 
 export function createPluginManual(options) {
     const key = options.module + '-manual';
     Shopware.Locale.extend('de-DE', { [key]: de });
     Shopware.Locale.extend('en-GB', { [key]: en });
+    Shopware.Locale.extend('fr-FR', { [key]: fr });
 
     const manual = configure(
         options,

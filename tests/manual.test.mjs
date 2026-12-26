@@ -30,6 +30,23 @@ test('build, dynamic imports and freshness', async t => {
     assert.equal(run('--check').status, 1);
 });
 
+test('validate the declared specification version before schema validation', t => {
+    const { manifest, save, run } = fixture(t);
+    assert.equal(manifest.specificationVersion, '0.1.0');
+    assert.equal(run().status, 0);
+    for (const [version, message] of [
+        ['0.9.9', /Error: Unsupported specificationVersion: "0\.9\.9"/],
+        [undefined, /required property 'specificationVersion'/],
+        [123, /specificationVersion must be a string/],
+    ]) {
+        manifest.specificationVersion = version;
+        save();
+        const result = run();
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, message);
+    }
+});
+
 test('reject invalid manifest and missing default language', t => {
     const { manifest, save, run } = fixture(t);
     manifest.defaultLocale = 'de_DE';

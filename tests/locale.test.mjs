@@ -17,6 +17,13 @@ for (const [name, ui, manual, expected] of [
     test(name, () => assert.deepEqual(localeOrder(example, ui, manual), expected));
 }
 
+test('French UI falls back to German until an available language is selected', () => {
+    const manual = data(['en-GB', 'de-DE'], ['de-DE', 'en-GB']);
+    assert.equal(localeOrder(manual, 'fr-FR')[0], 'de-DE');
+    assert.equal(localeOrder(manual, 'fr-FR', 'en-GB')[0], 'en-GB');
+    assert.equal(localeOrder(manual, 'fr-FR', '')[0], 'de-DE');
+});
+
 test('script, language and compatible variants', () => {
     const input = data(['en', 'zh-Hans', 'zh-Hant-HK', 'zh', 'zh-Hant']);
     assert.deepEqual(localeOrder(input, 'ZH-hant-tw'), ['zh-Hant', 'zh', 'zh-Hant-HK', 'en']);

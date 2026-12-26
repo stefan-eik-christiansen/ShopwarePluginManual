@@ -60,6 +60,8 @@ Include all generated modules in the Administration build. Images load near
 the viewport. The Content Security Policy must allow `data:` images for this
 renderer. SVG, AVIF and video are not implemented yet.
 
+Use the two `docs/{locale}/assets/tab-test.png` files as references for future demo illustrations. Follow the specification website’s light theme with paper `#f5f1e8`, ink `#20201e` and signal orange `#e94b22`. Use Instrument Sans for text, Geist Mono for numbers, fine rules and simple icons. Keep the same layout across translations.
+
 ## Shopware 6.6 integration
 
 Copy `plugin-manual/` into your extension's Administration source directory.
@@ -121,6 +123,22 @@ With the example's English default, you can optionally add
 This selects German for `nl-NL` and English for `en-US`.
 Each alternative must exist in `manuals`. The default locale may appear
 last or be omitted.
+
+### Adding an Administration language
+
+If a chapter or manual uses a different locale than requested, the reader
+shows its language above the text even with the contents closed. The label
+uses the Administration language. Translated controls do not require a
+translated manual.
+
+1. In `src/Resources/app/administration/src/plugin-manual/`, copy
+   `snippets/en-GB.json` to e.g. `snippets/it-IT.json` and translate all values.
+2. In that directory’s `index.js`, add `import it from './snippets/it-IT.json';`
+   and register `Shopware.Locale.extend('it-IT', { [key]: it });` alongside the other locales.
+3. Add the locale to the label test in `tests/administration.test.mjs`, run
+   `npm test` and rebuild the Administration. Select Italian in the Administration,
+   use automatic selection and close the contents. Check the Italian label and
+   the actual content locale. Select an available manual language to clear the hint.
 
 ## Chapters and anchors
 

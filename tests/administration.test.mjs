@@ -45,13 +45,29 @@ test('native tabs respect ACL and direct chapter links', () => {
     assert.equal(manual.canRead(deny), false);
 });
 
-test('matching English and German labels', () => {
+test('matching UI labels and registration for all bundled locales', () => {
     const snippets = lang => JSON.parse(read(admin + 'plugin-manual/snippets/' + lang + '.json'));
     const de = snippets('de-DE');
     const en = snippets('en-GB');
-    assert.deepEqual(Object.keys(de).sort(), Object.keys(en).sort());
+    const index = read(admin + 'plugin-manual/index.js');
+    for (const locale of ['de-DE', 'en-GB', 'fr-FR']) {
+        const labels = snippets(locale);
+        assert.deepEqual(Object.keys(labels).sort(), Object.keys(de).sort());
+        assert.ok(labels.contentLanguage.trim());
+        assert.ok(index.includes("Shopware.Locale.extend('" + locale + "'"));
+    }
     assert.equal(de.action, 'Anleitung');
     assert.equal(en.action, 'Manual');
+});
+
+test('content language stays outside the scrolling pane and collapsible navigation', () => {
+    const template = read(admin + 'plugin-manual/page/template.html.twig');
+    const [header, layout] = template.split('<div class="spm-layout">');
+    assert.match(header, /v-if="html && !failed && actual !== requested"[^>]+role="status"/);
+    assert.ok(header.includes("labels + '.contentLanguage'"));
+    assert.match(header, /<bdi :lang="actual">.*{{ actual }}/);
+    assert.match(layout, /<article [^>]+:lang="actual"/);
+    assert.match(layout, /v-if="item.locale !== requested".*{{ item.locale }}/);
 });
 
 test('two plugins get independent names, routes and tab components', () => {

@@ -17,6 +17,10 @@
             </button>
         </div>
     </div>
+    <div v-if="html && !failed && actual !== requested" class="spm-content-language" role="status">
+        {{ $tc(labels + '.contentLanguage') }}
+        <bdi :lang="actual">{{ nativeName(actual) }} ({{ actual }})</bdi>
+    </div>
     <div class="spm-layout">
         <div ref="pane" class="spm-pane" tabindex="0" @scroll.passive="track">
             <p v-if="notice" role="status">{{ $tc(labels + '.missing') }}</p>
