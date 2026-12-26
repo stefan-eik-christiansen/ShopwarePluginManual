@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## [0.1.7] - 2026-12-26
 
+- Moved native tabs and alignment into the shared manual component. Added module-specific IDs, version-scoped styles and version metadata.
 - Separated preparation and packaging. Compile Administration assets with the existing Shopware build.
 - Added ZIP packaging with compiled Administration assets for the demo plugin.
 - Moved the demo host to `examples/SecPluginManual`. The manual and example documents remain shared.

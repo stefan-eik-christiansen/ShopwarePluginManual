@@ -2,7 +2,7 @@
     "name": "sec/plugin-manual",
     "description": "Manual integration test for Shopware Administration.",
     "type": "shopware-platform-plugin",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "license": "MIT",
     "authors": [
         {

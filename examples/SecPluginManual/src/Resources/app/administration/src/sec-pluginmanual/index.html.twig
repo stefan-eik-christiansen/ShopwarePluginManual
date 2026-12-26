@@ -1,17 +1,10 @@
-<sw-page class="spm-page">
+<sw-page>
     <template #smart-bar-header>
-        <h2 ref="title">SecPluginManual</h2>
+        <h2>SecPluginManual</h2>
     </template>
     <template #content>
-        <div ref="workspace" class="spm-workspace">
-            <mt-tabs
-                position-identifier="sec-pluginmanual-tabs"
-                :items="tabs"
-                :default-item="activeTab"
-                @new-item-active="selectTab"
-            />
-            <div v-show="activeTab === 'settings'" class="spm-panel" role="tabpanel"
-                 :aria-label="$tc('sec-pluginmanual-manual.settings')">
+        <sec-pluginmanual-manual-tabs>
+            <template #settings>
                 <sw-card-view>
                     <sw-card :title="$tc('sec-pluginmanual-test.title')">
                         <p class="spm-test-intro">{{ $tc('sec-pluginmanual-test.instruction') }}</p>
@@ -23,11 +16,7 @@
                         <p>{{ draft }}</p>
                     </sw-card>
                 </sw-card-view>
-            </div>
-            <div v-if="manualLoaded && canReadManual" v-show="activeTab === 'manual'"
-                 class="spm-panel" role="tabpanel" :aria-label="$tc('sec-pluginmanual-manual.action')">
-                <sec-pluginmanual-manual />
-            </div>
-        </div>
+            </template>
+        </sec-pluginmanual-manual-tabs>
     </template>
 </sw-page>

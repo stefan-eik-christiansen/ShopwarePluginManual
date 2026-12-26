@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.7] - 2026-12-26
+
+- Moved native tabs and alignment into the shared manual component. Added module-specific IDs, version-scoped styles and version metadata.
+
 ## [0.1.6] - 2026-12-21
 
 - Package Administration assets compiled by Shopware.

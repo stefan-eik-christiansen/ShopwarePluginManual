@@ -44,19 +44,51 @@ This build supports Markdown documents, internal document links and external HTT
 Raw HTML is escaped. Images are not supported yet.
 A successful build does not establish conformance.
 
-## Shopware 6.6 Administration
+## Shopware 6.6 integration
 
-The sample in `examples/SecPluginManual/src/Resources/app/administration/src/sec-pluginmanual/` uses
-Shopware's native `mt-tabs`. Open `#/sec/pluginmanual/index` for **Settings**.
-**Manual** loads on first use. Both panels remain mounted when switching tabs.
-Reloading the page discards unsaved input. Direct links open the **Manual** tab.
+Copy `plugin-manual/` into your extension's Administration source directory.
+See `examples/SecPluginManual/` for registration. Use your own module name,
+set `administration.route` in the manifest to `vendor.example.manual` and add
+`manual: manual.route` to the module routes.
 
-For an existing module, copy `plugin-manual/` and extend your tabs following
-the example. Use your module name, corresponding snippet key and a unique
-`position-identifier`. Adjust the component tag and `administration.route`.
-Set `hostComponent` if your tab host differs from `<module>-index`.
-Apply the host's access controls to both routes. Use `privilege` to restrict
-manual access if needed. Static manuals must not contain confidential data.
+```javascript
+import { createPluginManual } from '../plugin-manual/index.js';
+
+const manual = createPluginManual({
+    module: 'vendor-example',
+    title: 'Example',
+    hostComponent: 'vendor-example-index',
+});
+```
+
+### A · Native tabs
+
+Place the component in the content slot of `sw-page`.
+
+```twig
+<vendor-example-manual-tabs>
+    <template #settings>
+        <sw-card-view>
+            <sw-system-config domain="VendorExample.config" />
+        </sw-card-view>
+    </template>
+</vendor-example-manual-tabs>
+```
+
+Switching tabs preserves the form until reload. The optional `@tab-change`
+event emits `settings` or `manual`, for example to control a save button.
+
+### B · Existing tabs
+
+Set `tabs: false` in the options. Add a tab to the existing navigation and mount
+`<vendor-example-manual />` on first use. Keep the form mounted with `v-show`.
+For deep links use `manual.initialTab(this.$route, this.acl)` and check
+`manual.canRead(this.acl)` before display. Give the container a defined height.
+
+Apply host permissions to both routes. Use `privilege` to restrict manual access.
+Keep confidential data out of static manuals. Keep custom code outside
+`plugin-manual/`. Check `version.json` before replacing this directory and
+regenerate the manual afterwards.
 
 ## Language selection
 

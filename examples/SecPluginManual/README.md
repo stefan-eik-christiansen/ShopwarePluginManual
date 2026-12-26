@@ -1,6 +1,6 @@
 # SecPluginManual
 
-This test plugin embeds **Plugin Manual for Shopware** 0.1.6 in the Administration.
+This test plugin embeds **Plugin Manual for Shopware** 0.1.7 in the Administration.
 The pickup notice is sample documentation.
 
 [Deutsch](README.de.md)

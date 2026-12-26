@@ -48,22 +48,53 @@ Unterstützt werden Markdown-Dateien, interne Dokumentlinks und externe HTTPS-Li
 HTML erscheint als Text. Bilder folgen später.
 Ein erfolgreicher Build belegt keine Konformität.
 
-## Administration in Shopware 6.6
+## Integration in Shopware 6.6
 
-Das Beispiel in `examples/SecPluginManual/src/Resources/app/administration/src/sec-pluginmanual/` verwendet
-Shopwares native `mt-tabs`. Unter `#/sec/pluginmanual/index` öffnet sich
-**Einstellungen**. **Anleitung** lädt den Inhalt beim ersten Aufruf.
-Beide Ansichten bleiben beim Wechsel erhalten. Ein Neuladen der Seite verwirft
-ungespeicherte Eingaben. Direktlinks öffnen den Reiter **Anleitung**.
+Kopiere `plugin-manual/` in den Administration-Quellordner deiner Erweiterung.
+Das Beispiel unter `examples/SecPluginManual/` zeigt die Registrierung. Verwende
+deinen eigenen Modulnamen und setze `administration.route` im Manifest auf
+`vendor.example.manual`. Registriere `manual: manual.route` in den Modulrouten.
 
-Übernimm für ein bestehendes Modul `plugin-manual/` und ergänze die vorhandenen
-Tabs anhand der Beispieldateien. Verwende den eigenen Modulnamen, den passenden
-Snippet-Schlüssel und eine eindeutige `position-identifier`. Passe die Referenz
-auf die Komponente im Template und `administration.route` im Manifest an.
-Setze `hostComponent` auf die Komponente mit den Tabs, falls ihr Name von
-`<modul>-index` abweicht. Übernimm die Zugriffskontrolle für beide Routen.
-`privilege` kann das Leserecht für die Anleitung einschränken.
-Statische Anleitungen dürfen keine vertraulichen Daten enthalten.
+```javascript
+import { createPluginManual } from '../plugin-manual/index.js';
+
+const manual = createPluginManual({
+    module: 'vendor-example',
+    title: 'Example',
+    hostComponent: 'vendor-example-index',
+});
+```
+
+### A · Native Reiter
+
+Binde die Komponente im Content-Slot von `sw-page` ein.
+
+```twig
+<vendor-example-manual-tabs>
+    <template #settings>
+        <sw-card-view>
+            <sw-system-config domain="VendorExample.config" />
+        </sw-card-view>
+    </template>
+</vendor-example-manual-tabs>
+```
+
+Der Reiterwechsel erhält das Formular bis zum Neuladen. Das optionale Ereignis
+`@tab-change` liefert `settings` oder `manual`, etwa für einen Speichern-Button.
+
+### B · Vorhandene Reiter
+
+Setze `tabs: false` in den Optionen. Ergänze einen Reiter in der vorhandenen
+Navigation und rendere darin `<vendor-example-manual />` beim ersten Öffnen.
+Erhalte das Formular mit `v-show`. Für Direktlinks nutze
+`manual.initialTab(this.$route, this.acl)` und prüfe vor dem Anzeigen
+`manual.canRead(this.acl)`. Der Container braucht eine definierte Höhe.
+
+Übernimm die Berechtigungen der Erweiterung für beide Routen. Mit `privilege`
+kannst du die Anleitung einschränken. Statische Anleitungen dürfen keine
+vertraulichen Daten enthalten. Halte eigene Änderungen außerhalb von
+`plugin-manual/`. Prüfe vor dem Austausch `version.json` und generiere die
+Anleitung nach dem Austausch erneut.
 
 ## Sprachwahl
 

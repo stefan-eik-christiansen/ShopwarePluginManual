@@ -53,3 +53,25 @@ test('matching English and German labels', () => {
     assert.equal(de.action, 'Anleitung');
     assert.equal(en.action, 'Manual');
 });
+
+test('two plugins get independent names, routes and tab components', () => {
+    const registered = new Map();
+    const names = ['vendor-alpha', 'vendor-beta'].map(module =>
+        createPluginManual({ module }, (name, factory) => registered.set(name, factory)));
+    assert.equal(registered.size, 2);
+    assert.notEqual(names[0].name, names[1].name);
+    assert.notEqual(names[0].tabsComponent, names[1].tabsComponent);
+    assert.throws(() => createPluginManual({ module: 'invalid module' }, () => {}));
+});
+
+test('version metadata matches the package, manifest and CSS selectors', () => {
+    const dir = admin + 'plugin-manual/';
+    const metadata = JSON.parse(read(dir + 'version.json'));
+    assert.equal(metadata.version, JSON.parse(read('package.json')).version);
+    assert.equal(metadata.specificationVersion, JSON.parse(read('docs/manual.json')).specificationVersion);
+    for (const file of ['tabs.scss', 'page/style.scss']) {
+        const css = read(dir + file);
+        assert.ok(css.includes('="' + metadata.version + '"]'));
+        assert.ok(!css.includes('.spm-page'));
+    }
+});

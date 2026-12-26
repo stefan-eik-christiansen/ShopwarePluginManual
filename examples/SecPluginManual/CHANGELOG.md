@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.7] - 2026-12-26
+
+- Native Reiter und Ausrichtung in die gemeinsame Anleitungskomponente verschoben. Modulbezogene IDs, versionsgebundene Styles und Versionsdaten ergänzt.
+
 ## [0.1.6] - 2026-12-21
 
 - Admin-Dateien über Shopwares Build erzeugen und anschließend verpacken.

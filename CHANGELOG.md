@@ -1,7 +1,8 @@
 # Changelog
 
-## Unveröffentlicht
+## [0.1.7] - 2026-12-26
 
+- Native Reiter und Ausrichtung in die gemeinsame Anleitungskomponente verschoben. Modulbezogene IDs, versionsgebundene Styles und Versionsdaten ergänzt.
 - Vorbereitung und Verpackung getrennt. Die Administration wird mit dem bestehenden Shopware-Build kompiliert.
 - ZIP-Build mit kompilierten Admin-Dateien für das Beispielplugin ergänzt.
 - Beispielplugin unter `examples/SecPluginManual` integriert. Anleitung und Beispieldokumente bleiben zentral im Repository.
