@@ -1,7 +1,7 @@
 # SecPluginManual
 
 Dieses Test-Plugin bindet die Referenzimplementierung **Plugin Manual for Shopware**
-0.1.8 in die Administration ein. Die Anleitung erklärt die Testeingabe und den Reiterwechsel.
+in die Administration ein. Die Anleitung erklärt die Testeingabe und den Reiterwechsel.
 
 [English](README.md)
 
@@ -11,17 +11,11 @@ Unter **Einstellungen → Erweiterungen → Anleitung testen** öffnet sich die
 Testseite. Das Eingabefeld hält seinen Wert nur im aktuellen Tab. Die
 Erweiterung speichert keine Eingaben und ändert den Storefront nicht.
 
-## Voraussetzungen
+## Optionaler Test in Shopware 6.6
 
-Shopware 6.6.x mit Zugriff auf die Erweiterungsverwaltung.
-
-## Installation
-
-Lade das fertige Archiv `SecPluginManual-<Version>.zip` in einer Testinstallation unter
-**Erweiterungen → Meine Erweiterungen** hoch. Installiere und aktiviere das Plugin.
-Die Admin-Dateien sind bereits kompiliert.
-
-Die Anleitung zum Bauen mit Shopware 6.6 steht in der deutschen README des Repositorys ShopwarePluginManual.
+Führe im Repository `npm run build:prepare` aus. Kopiere den erzeugten Ordner
+`dist/SecPluginManual/` in das Verzeichnis `custom/plugins/` eines Testshops.
+Installiere und aktiviere das Beispiel und führe den üblichen Admin-Build aus.
 
 ## Test
 

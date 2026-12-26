@@ -17,16 +17,14 @@ npm run check:manual
 npm test
 ```
 
-## Release archives
+## Developer archive and example
 
-Use a Git checkout with npm dependencies installed, zip and unzip.
-Stage new files with `git add`.
-
-1. `npm run build:prepare` validates the manual, runs the tests and creates the developer ZIP and plugin sources in `dist/`.
-2. Compile `dist/SecPluginManual` with your usual Shopware Administration build. If you build elsewhere, copy the entire `src/Resources/public/administration/` directory, including all chunks, to the same location under `dist/SecPluginManual/`.
-3. `npm run package:release` checks sources and entry points and creates the plugin ZIP in `dist/`.
-
-Running preparation again moves the previous plugin directory to `dist/previous-*/`. Only use archives from successful runs.
+In a Git checkout with npm dependencies, zip and unzip installed, run
+`npm run build:prepare` to create the developer archive and the source directory
+`dist/SecPluginManual/`. Stage new files with `git add` first.
+The example inherits the version from `package.json`. It has no separate release.
+Installation is optional and is not required for tests. Previous example
+directories are retained under `dist/previous-*/`.
 
 ## Usage
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- SecPluginManual inherits the reference version during assembly. Removed separate demo packaging and changelogs.
+
 ## [0.1.8] - 2026-12-26
 
 - Added local WebP, PNG and JPEG support with relative paths and deferred loading.

@@ -6,8 +6,7 @@
     "scripts": {
         "build:manual": "node scripts/build-manual.mjs",
         "check:manual": "node scripts/build-manual.mjs --check",
-        "build:prepare": "npm run build:manual && npm run check:manual && npm test && node scripts/release.mjs prepare",
-        "package:release": "npm run check:manual && node scripts/release.mjs package",
+        "build:prepare": "npm run build:manual && npm run check:manual && npm test && node scripts/release.mjs",
         "test": "node --test tests/*.test.mjs"
     },
     "devDependencies": {

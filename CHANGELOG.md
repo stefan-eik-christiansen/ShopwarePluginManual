@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- SecPluginManual übernimmt beim Zusammenstellen die Version der Referenzimplementierung. Separates Plugin-Archiv und eigenes Changelog entfallen.
+
 ## [0.1.8] - 2026-12-26
 
 - Lokale Bilder in WebP, PNG und JPEG mit relativen Pfaden und verzögertem Laden ergänzt.
