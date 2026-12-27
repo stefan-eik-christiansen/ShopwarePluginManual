@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Den gewählten Sprachtext bei vergrößerter Schrift mehrzeilig angezeigt.
+- Durchstreichungen mit einer oder zwei Tilden unterstützt und die Kapitelhierarchie als verschachtelte Listen ausgezeichnet.
 - Tastaturfokus bei überlagerndem Inhaltsverzeichnis im sichtbaren Bereich gehalten und Linkkontrast erhöht.
 - Beide Beispielgrafiken zum Reiterwechsel im Stil der Spezifikationswebsite gestaltet.
 - Abweichende Inhaltssprache auch bei geschlossenem Inhaltsverzeichnis angezeigt und französische Bedienelemente ergänzt.

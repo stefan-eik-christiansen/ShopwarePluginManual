@@ -1,14 +1,28 @@
 import metadata from '../version.json';
+import chapterTemplate from './chapters.html.twig';
 import template from './template.html.twig';
 import './style.scss';
 import { defaultLocale, fallbackLocales, catalog, images, loaders } from '../generated/index.generated.js';
 import { direction, localeOrder, nativeName, normalizeLocale } from '../locale.mjs';
-import { navigation, outline } from '../navigation.mjs';
+import { chapterLists, navigation, outline } from '../navigation.mjs';
 
 export default function createPage({ key }) {
     const mobile = window.matchMedia('(max-width: 760px)');
     return {
         template,
+        components: {
+            SpmChapterList: {
+                name: 'SpmChapterList',
+                template: chapterTemplate,
+                compatConfig: Shopware.compatConfig,
+                props: {
+                    nodes: { type: Array, required: true },
+                    current: { type: Number, required: true },
+                    requested: { type: String, required: true },
+                },
+                emits: ['choose'],
+            },
+        },
         compatConfig: Shopware.compatConfig,
         data() {
             return {
@@ -32,6 +46,9 @@ export default function createPage({ key }) {
             overlayOpen() {
                 return this.narrow && this.expanded && this.items.length > 0;
             },
+            selectionLabel() {
+                return this.languages.find(item => item.code === this.selection)?.name ?? this.$tc(this.labels + '.automatic');
+            },
             requested() {
                 return this.selection || normalizeLocale(this.$i18n.locale);
             },
@@ -46,6 +63,9 @@ export default function createPage({ key }) {
             },
             items() {
                 return this.chapters.length ? this.chapters : outline(this.headings, this.entry, this.actual);
+            },
+            lists() {
+                return chapterLists(this.items);
             },
             destination() {
                 const { chapter, document, section } = this.$route.query;

@@ -1,0 +1,11 @@
+<ul role="list">
+    <li v-for="{ item, index, children } in nodes" :key="item.id || item.anchor">
+        <button type="button" :aria-current="index === current ? 'location' : undefined"
+                @click="$emit('choose', item)">
+            <bdi :lang="item.locale">{{ item.title }}</bdi>
+            <small v-if="item.locale !== requested"> ({{ item.locale }})</small>
+        </button>
+        <spm-chapter-list v-if="children.length" :nodes="children" :current="current"
+                          :requested="requested" @choose="$emit('choose', $event)" />
+    </li>
+</ul>

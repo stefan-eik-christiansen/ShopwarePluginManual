@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Wrap the selected language label when text is enlarged.
+- Support strikethrough with one or two tildes and expose chapter hierarchy through nested lists.
 - Keep keyboard focus visible when the contents overlay the manual and increase link contrast.
 - Restyled both tab-switching illustrations to match the specification website.
 - Show the actual language of fallback content even with the contents closed and add French controls.

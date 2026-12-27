@@ -67,7 +67,8 @@ test('content language stays outside the scrolling pane and collapsible navigati
     assert.ok(header.includes("labels + '.contentLanguage'"));
     assert.match(header, /<bdi :lang="actual">.*{{ actual }}/);
     assert.match(layout, /<article [^>]+:lang="actual"/);
-    assert.match(layout, /v-if="item.locale !== requested".*{{ item.locale }}/);
+    const chapters = read(admin + 'plugin-manual/page/chapters.html.twig');
+    assert.match(chapters, /v-if="item.locale !== requested".*{{ item.locale }}/);
 });
 
 test('two plugins get independent names, routes and tab components', () => {
@@ -100,7 +101,7 @@ test('only an open contents overlay disables the reading pane', async t => {
     const link = {};
     const hooks = registerHooks({
         load(url, context, next) {
-            if (url.endsWith('/page/template.html.twig') || url.endsWith('/page/style.scss')) {
+            if (url.endsWith('.html.twig') || url.endsWith('/page/style.scss')) {
                 return { shortCircuit: true, format: 'module', source: 'export default ""' };
             }
             if (url.endsWith('/plugin-manual/version.json')) {
@@ -163,4 +164,16 @@ test('article links meet normal text contrast on white and stay underlined', () 
     const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
     assert.ok(1.05 / (luminance + 0.05) >= 4.5);
     assert.match(rule, /text-decoration: underline/);
+});
+
+test('both language pickers retain a native select and a wrapping visual label', () => {
+    const page = admin + 'plugin-manual/page/';
+    const template = read(page + 'template.html.twig');
+    const pickers = template.match(/<div class="spm-picker">[\s\S]*?<\/div>/g);
+    assert.equal(pickers.length, 2);
+    for (const picker of pickers) {
+        assert.match(picker, /<bdi aria-hidden="true"[^>]*>{{ selectionLabel }}/);
+        assert.match(picker, /<select v-model="selection" :aria-label=/);
+    }
+    assert.match(read(page + 'style.scss'), /\.spm-picker:focus-within\s*\{[^}]*outline:/);
 });

@@ -17,6 +17,7 @@
 }
 
 [data-spm-version="0.1.8"] .spm-language {
+    min-width: 0;
     padding: 0 4px 12px 12px;
 }
 
@@ -47,7 +48,7 @@
     margin: 0;
 }
 
-[data-spm-version="0.1.8"] .spm-language select,
+[data-spm-version="0.1.8"] .spm-picker,
 [data-spm-version="0.1.8"].spm-content button {
     background: transparent;
     border: 1px solid #aeb8c2;
@@ -59,9 +60,33 @@
     padding: 6px 12px;
 }
 
-[data-spm-version="0.1.8"] .spm-language select {
+[data-spm-version="0.1.8"] .spm-picker {
     background: #fff;
     box-sizing: border-box;
+    padding-inline-end: 2em;
+    position: relative;
+}
+
+[data-spm-version="0.1.8"] .spm-picker::after {
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+    content: '';
+    height: 0.4em;
+    inset-inline-end: 0.75em;
+    pointer-events: none;
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 0.4em;
+}
+
+[data-spm-version="0.1.8"] .spm-picker select {
+    cursor: pointer;
+    font: inherit;
+    height: 100%;
+    inset: 0;
+    opacity: 0;
+    position: absolute;
     width: 100%;
 }
 
@@ -117,7 +142,8 @@
     text-decoration: underline;
 }
 
-[data-spm-version="0.1.8"].spm-content :is(a, button, select, .spm-pane):focus-visible {
+[data-spm-version="0.1.8"].spm-content :is(a, button, .spm-pane):focus-visible,
+[data-spm-version="0.1.8"] .spm-picker:focus-within {
     outline: 2px solid #005b99;
     outline-offset: -2px;
 }
@@ -141,6 +167,16 @@
     flex: 0 0 var(--spm-toc-width);
     overflow: auto;
     padding: 0 12px 12px;
+}
+
+[data-spm-version="0.1.8"] .spm-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+[data-spm-version="0.1.8"] .spm-toc ul ul {
+    padding-inline-start: 16px;
 }
 
 [data-spm-version="0.1.8"] .spm-toc button {

@@ -29,3 +29,17 @@ export function outline(headings, entry, locale) {
     }
     return rows.length >= 2 ? rows : [];
 }
+
+// Keep flat indices for previous/next and use the resolved depth, even for fallback chapters.
+export function chapterLists(items) {
+    const main = [];
+    const extra = [];
+    const levels = [];
+    items.forEach((item, index) => {
+        if (item.depth === 0) levels[0] = item.supplement ? extra : main;
+        const children = [];
+        levels[item.depth].push({ item, index, children });
+        levels[item.depth + 1] = children;
+    });
+    return { main, extra };
+}
