@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Die Selbsterklärung für SecPluginManual 0.1.8 mit Badge, Prüfumfang und Abweichungen von Empfehlungen dokumentiert.
 - Den gewählten Sprachtext bei vergrößerter Schrift mehrzeilig angezeigt.
 - Durchstreichungen mit einer oder zwei Tilden unterstützt und die Kapitelhierarchie als verschachtelte Listen ausgezeichnet.
 - Tastaturfokus bei überlagerndem Inhaltsverzeichnis im sichtbaren Bereich gehalten und Linkkontrast erhöht.

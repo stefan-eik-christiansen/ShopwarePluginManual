@@ -6,6 +6,8 @@ Erstelle die Anleitung einer Shopware-Erweiterung aus Markdown.
 Diese frühe Referenzimplementierung orientiert sich am [unabhängigen Entwurf 0.1.0](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/tree/v0.1.0).
 [Beispielplugin ausprobieren](examples/SecPluginManual/README.de.md) · [Spezifikation](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/de/)
 
+[Geprüftes Beispiel · SecPluginManual 0.1.8](examples/SecPluginManual/README.de.md#konformität)
+
 ## Voraussetzungen
 
 Node.js 24 und npm. Zielplattform für die spätere Integration ist Shopware 6.6.x.

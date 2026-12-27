@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Document the SecPluginManual 0.1.8 self-declaration, badge, assessment scope and deviations from recommendations.
 - Wrap the selected language label when text is enlarged.
 - Support strikethrough with one or two tildes and expose chapter hierarchy through nested lists.
 - Keep keyboard focus visible when the contents overlay the manual and increase link contrast.

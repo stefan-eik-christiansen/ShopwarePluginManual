@@ -6,6 +6,8 @@ Build a manual from Markdown as part of an existing Shopware extension.
 This early reference implementation targets the [independent specification draft 0.1.0](https://github.com/stefan-eik-christiansen/ShopwarePluginManualSpecification/tree/v0.1.0).
 [Try the demo plugin](examples/SecPluginManual/README.md) · [Specification](https://stefan-eik-christiansen.github.io/ShopwarePluginManualSpecification/)
 
+[Assessed example · SecPluginManual 0.1.8](examples/SecPluginManual/README.md#conformance)
+
 ## Installation and build
 
 Use Node.js 24 and npm in the repository root. Shopware 6.6.x is the target for integration.
