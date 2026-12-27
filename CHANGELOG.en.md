@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.1.8] - 2026-12-27
 
 - Document the SecPluginManual 0.1.8 self-declaration, badge, assessment scope and deviations from recommendations.
 - Wrap the selected language label when text is enlarged.
@@ -9,11 +9,7 @@
 - Restyled both tab-switching illustrations to match the specification website.
 - Show the actual language of fallback content even with the contents closed and add French controls.
 - Report unsupported specification versions before schema validation, including the declared version.
-
 - SecPluginManual inherits the reference version during assembly. Removed separate demo packaging and changelogs.
-
-## [0.1.8] - 2026-12-26
-
 - Added local WebP, PNG and JPEG support with relative paths and deferred loading.
 - Replaced the sample content with a bilingual guide to the demo plugin and localized illustrations.
 

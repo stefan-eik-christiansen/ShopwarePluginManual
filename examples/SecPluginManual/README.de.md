@@ -13,7 +13,18 @@ Erweiterung speichert keine Eingaben und ändert den Storefront nicht.
 
 ## Optionaler Test in Shopware 6.6
 
-Führe im Repository `npm run build:prepare` aus. Kopiere den erzeugten Ordner
+Für den Beispiel-Build brauchst du einen Git-Checkout von **ShopwarePluginManual**,
+Node.js 24, npm, zip und unzip. Das entpackte Entwicklerarchiv enthält keinen
+Git-Index und lässt sich nicht als Shopware-Plugin installieren.
+
+Führe im Stammverzeichnis des Git-Checkouts diese Befehle aus.
+
+```bash
+npm ci --include=dev --ignore-scripts
+npm run build:prepare
+```
+
+Kopiere den erzeugten Ordner
 `dist/SecPluginManual/` in das Verzeichnis `custom/plugins/` eines Testshops.
 Installiere und aktiviere das Beispiel und führe den üblichen Admin-Build aus.
 

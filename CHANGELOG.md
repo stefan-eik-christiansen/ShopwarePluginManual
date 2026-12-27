@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## [0.1.8] - 2026-12-27
 
 - Die Selbsterklärung für SecPluginManual 0.1.8 mit Badge, Prüfumfang und Abweichungen von Empfehlungen dokumentiert.
 - Den gewählten Sprachtext bei vergrößerter Schrift mehrzeilig angezeigt.
@@ -9,11 +9,7 @@
 - Beide Beispielgrafiken zum Reiterwechsel im Stil der Spezifikationswebsite gestaltet.
 - Abweichende Inhaltssprache auch bei geschlossenem Inhaltsverzeichnis angezeigt und französische Bedienelemente ergänzt.
 - Nicht unterstützte Spezifikationsversionen vor der Schemaprüfung mit Versionsangabe gemeldet.
-
 - SecPluginManual übernimmt beim Zusammenstellen die Version der Referenzimplementierung. Separates Plugin-Archiv und eigenes Changelog entfallen.
-
-## [0.1.8] - 2026-12-26
-
 - Lokale Bilder in WebP, PNG und JPEG mit relativen Pfaden und verzögertem Laden ergänzt.
 - Beispielanleitung durch eine zweisprachige Anleitung zum Testplugin mit lokalisierten Abbildungen ersetzt.
 

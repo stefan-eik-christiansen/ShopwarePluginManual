@@ -12,7 +12,18 @@ tab. The extension saves no values and makes no storefront changes.
 
 ## Optional test in Shopware 6.6
 
-Run `npm run build:prepare` in the repository. Copy the generated directory
+Building the example requires a Git checkout of **ShopwarePluginManual**,
+Node.js 24, npm, zip and unzip. The extracted developer archive has no Git
+index and cannot be installed as a Shopware plugin.
+
+Run these commands at the root of the Git checkout.
+
+```bash
+npm ci --include=dev --ignore-scripts
+npm run build:prepare
+```
+
+Copy the generated directory
 `dist/SecPluginManual/` into `custom/plugins/` in a test shop.
 Install and activate the example, then run your usual Administration build.
 
